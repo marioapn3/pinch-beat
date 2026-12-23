@@ -6,12 +6,21 @@ import { SONGS, candidatesOf } from "./songs.ts";
 
 const chart = [{ time: 1, lane: 0, dur: 0 }, { time: 2, lane: 1, dur: 1 }, { time: 4, lane: 2, dur: 0 }];
 
-test("judgments follow the timing windows", () => {
-  const r = newRun(chart, "Normal");
-  assert.equal(press(r, 0, 1.05), "PERFECT");
-  assert.equal(press(r, 0, 1.05), null);
-  assert.equal(press(r, 1, 2.22), "GOOD");
-  assert.equal(press(r, 2, 3.89), "GREAT");
+test("all difficulties use Easy timing judgments and miss penalty", () => {
+  for (const level of LEVELS) {
+    for (const [offset, expected] of [[0.1, "PERFECT"], [0.18, "GREAT"], [0.28, "GOOD"], [0.34, null]] as const) {
+      for (const direction of [-1, 1]) {
+        const r = newRun([chart[0]], level);
+        const time = 1 + direction * offset;
+        assert.equal(press(r, 0, time), expected, `${level}: offset ${direction * offset}`);
+        assert.equal(press(r, 0, time), null);
+      }
+    }
+    const missed = newRun([chart[0]], level);
+    assert.deepEqual(update(missed, 1.31), []);
+    assert.deepEqual(update(missed, 1.33), [0]);
+    assert.equal(missed.health, 95);
+  }
 });
 test("holding pays, early release breaks combo", () => {
   const full = newRun(chart, "Normal", true);

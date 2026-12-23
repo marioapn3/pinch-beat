@@ -2,12 +2,15 @@
 export type Candidate = { time: number; strength: number; pitch: number; dur: number };
 export type Note = { time: number; lane: number; dur: number };
 
+// Every difficulty uses Easy's timing tolerance and miss penalty.
+const JUDGMENT_RULES = { windows: [0.13, 0.22, 0.32], damage: 5 } as const;
+
 // nps = notes per second aimed for; gap = minimum seconds between notes; windows = PERFECT, GREAT, GOOD
 export const DIFFICULTIES = {
-  Easy: { nps: 0.7, gap: 0.9, sameGap: 1.2, maxStep: 1, windows: [0.13, 0.22, 0.32], damage: 5 },
-  Normal: { nps: 1.2, gap: 0.45, sameGap: 0.8, maxStep: 2, windows: [0.1, 0.18, 0.27], damage: 7 },
-  Hard: { nps: 1.8, gap: 0.3, sameGap: 0.55, maxStep: 3, windows: [0.08, 0.14, 0.22], damage: 8 },
-  Expert: { nps: 2.5, gap: 0.24, sameGap: 0.45, maxStep: 3, windows: [0.06, 0.11, 0.18], damage: 9 },
+  Easy: { nps: 0.7, gap: 0.9, sameGap: 1.2, maxStep: 1, ...JUDGMENT_RULES },
+  Normal: { nps: 1.2, gap: 0.45, sameGap: 0.8, maxStep: 2, ...JUDGMENT_RULES },
+  Hard: { nps: 1.8, gap: 0.3, sameGap: 0.55, maxStep: 3, ...JUDGMENT_RULES },
+  Expert: { nps: 2.5, gap: 0.24, sameGap: 0.45, maxStep: 3, ...JUDGMENT_RULES },
 } as const;
 export type Difficulty = keyof typeof DIFFICULTIES;
 export const LEVELS = Object.keys(DIFFICULTIES) as Difficulty[];
