@@ -15,8 +15,8 @@ import { useTracker } from "./ui/shared";
 
 type View = "splash" | "menu" | "songs" | "calibration" | "game" | "results" | "tutorial" | "scores" | "settings" | "credits";
 
-// an MP3 the player dropped into public/songs/ (git-ignored)
-const LOCAL: Song = { id: "seize-the-day", title: "Seize the Day", artist: "Avenged Sevenfold (file lokal)", genre: "Lokal", art: "/art/local.svg", url: "/songs/seize-the-day.mp3" };
+// Use audio from the same chart package; the older standalone MP3 is left untouched.
+const LOCAL: Song = { id: "seize-the-day", title: "Seize the Day", artist: "Avenged Sevenfold (file lokal)", genre: "Lokal", art: "/songs/a7x/seize-the-day/album.jpg", url: "/songs/a7x/seize-the-day/song.mp3" };
 const LOCAL_SONGS: Song[] = [LOCAL, ...OSU_SONGS, ...[
   { id: "nightmare", title: "Nightmare" },
   { id: "afterlife", title: "Afterlife" },

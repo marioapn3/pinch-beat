@@ -1,0 +1,623 @@
+[
+  {
+    "id": "a7x-afterlife",
+    "status": "aligned",
+    "lagMs": 0,
+    "correlation": 0.9995,
+    "segments": [
+      {
+        "position": 0,
+        "lagMs": 0,
+        "correlation": 0.9995
+      },
+      {
+        "position": 0.5,
+        "lagMs": 0,
+        "correlation": 0.9993
+      },
+      {
+        "position": 0.9,
+        "lagMs": 0,
+        "correlation": 0.9993
+      }
+    ]
+  },
+  {
+    "id": "a7x-almost-easy",
+    "status": "aligned",
+    "lagMs": 0,
+    "correlation": 0.9994,
+    "segments": [
+      {
+        "position": 0,
+        "lagMs": 0,
+        "correlation": 0.9994
+      },
+      {
+        "position": 0.5,
+        "lagMs": 0,
+        "correlation": 0.9992
+      },
+      {
+        "position": 0.9,
+        "lagMs": 0,
+        "correlation": 0.9993
+      }
+    ]
+  },
+  {
+    "id": "a7x-bat-country",
+    "status": "aligned",
+    "lagMs": 0,
+    "correlation": 0.9993,
+    "segments": [
+      {
+        "position": 0,
+        "lagMs": 0,
+        "correlation": 0.9989
+      },
+      {
+        "position": 0.5,
+        "lagMs": 0,
+        "correlation": 0.9994
+      },
+      {
+        "position": 0.9,
+        "lagMs": 0,
+        "correlation": 0.9991
+      }
+    ]
+  },
+  {
+    "id": "a7x-beast-and-the-harlot",
+    "status": "aligned",
+    "lagMs": 0,
+    "correlation": 0.9993,
+    "segments": [
+      {
+        "position": 0,
+        "lagMs": 0,
+        "correlation": 0.9991
+      },
+      {
+        "position": 0.5,
+        "lagMs": 0,
+        "correlation": 0.9993
+      },
+      {
+        "position": 0.9,
+        "lagMs": 0,
+        "correlation": 0.9988
+      }
+    ]
+  },
+  {
+    "id": "a7x-buried-alive",
+    "status": "aligned",
+    "lagMs": 0,
+    "correlation": 0.9995,
+    "segments": [
+      {
+        "position": 0,
+        "lagMs": 0,
+        "correlation": 0.9999
+      },
+      {
+        "position": 0.5,
+        "lagMs": 0,
+        "correlation": 0.9995
+      },
+      {
+        "position": 0.9,
+        "lagMs": 0,
+        "correlation": 0.9996
+      }
+    ]
+  },
+  {
+    "id": "a7x-hail-to-the-king",
+    "status": "aligned",
+    "lagMs": 0,
+    "correlation": 0.9994,
+    "segments": [
+      {
+        "position": 0,
+        "lagMs": 0,
+        "correlation": 0.9963
+      },
+      {
+        "position": 0.5,
+        "lagMs": 0,
+        "correlation": 0.9991
+      },
+      {
+        "position": 0.9,
+        "lagMs": 0,
+        "correlation": 0.9992
+      }
+    ]
+  },
+  {
+    "id": "a7x-nightmare",
+    "status": "aligned",
+    "lagMs": 0,
+    "correlation": 0.9994,
+    "segments": [
+      {
+        "position": 0,
+        "lagMs": 0,
+        "correlation": 0.9995
+      },
+      {
+        "position": 0.5,
+        "lagMs": 0,
+        "correlation": 0.9992
+      },
+      {
+        "position": 0.9,
+        "lagMs": 0,
+        "correlation": 0.9993
+      }
+    ]
+  },
+  {
+    "id": "a7x-seize-the-day",
+    "status": "aligned",
+    "lagMs": 0,
+    "correlation": 0.9991,
+    "segments": [
+      {
+        "position": 0,
+        "lagMs": 0,
+        "correlation": 0.9993
+      },
+      {
+        "position": 0.5,
+        "lagMs": 0,
+        "correlation": 0.9991
+      },
+      {
+        "position": 0.9,
+        "lagMs": 0,
+        "correlation": 0.999
+      }
+    ]
+  },
+  {
+    "id": "a7x-so-far-away",
+    "status": "aligned",
+    "lagMs": 0,
+    "correlation": 0.9994,
+    "segments": [
+      {
+        "position": 0,
+        "lagMs": 0,
+        "correlation": 0.9995
+      },
+      {
+        "position": 0.5,
+        "lagMs": 0,
+        "correlation": 0.9993
+      },
+      {
+        "position": 0.9,
+        "lagMs": 0,
+        "correlation": 0.9992
+      }
+    ]
+  },
+  {
+    "id": "indonesia-beraksi",
+    "status": "aligned",
+    "lagMs": 0,
+    "correlation": 0.9994,
+    "segments": [
+      {
+        "position": 0,
+        "lagMs": 0,
+        "correlation": 0.9995
+      },
+      {
+        "position": 0.5,
+        "lagMs": 0,
+        "correlation": 0.9992
+      },
+      {
+        "position": 0.9,
+        "lagMs": 0,
+        "correlation": 0.9992
+      }
+    ]
+  },
+  {
+    "id": "indonesia-melompat-lebih-tinggi",
+    "status": "aligned",
+    "lagMs": 0,
+    "correlation": 0.9995,
+    "segments": [
+      {
+        "position": 0,
+        "lagMs": 0,
+        "correlation": 0.9998
+      },
+      {
+        "position": 0.5,
+        "lagMs": 0,
+        "correlation": 0.9995
+      },
+      {
+        "position": 0.9,
+        "lagMs": 0,
+        "correlation": 0.9994
+      }
+    ]
+  },
+  {
+    "id": "indonesia-mungkin-nanti",
+    "status": "aligned",
+    "lagMs": 0,
+    "correlation": 0.9997,
+    "segments": [
+      {
+        "position": 0,
+        "lagMs": 0,
+        "correlation": 0.9999
+      },
+      {
+        "position": 0.5,
+        "lagMs": 0,
+        "correlation": 0.9997
+      },
+      {
+        "position": 0.9,
+        "lagMs": 0,
+        "correlation": 0.9991
+      }
+    ]
+  },
+  {
+    "id": "osu-blue-zenith",
+    "status": "aligned",
+    "lagMs": 0,
+    "correlation": 0.9988,
+    "segments": [
+      {
+        "position": 0,
+        "lagMs": 0,
+        "correlation": 0.9996
+      },
+      {
+        "position": 0.5,
+        "lagMs": 0,
+        "correlation": 0.9986
+      },
+      {
+        "position": 0.9,
+        "lagMs": 0,
+        "correlation": 0.9982
+      }
+    ]
+  },
+  {
+    "id": "osu-cant-defeat-airman",
+    "status": "aligned",
+    "lagMs": 0,
+    "correlation": 0.9995,
+    "segments": [
+      {
+        "position": 0,
+        "lagMs": 0,
+        "correlation": 0.9996
+      },
+      {
+        "position": 0.5,
+        "lagMs": 0,
+        "correlation": 0.9995
+      },
+      {
+        "position": 0.9,
+        "lagMs": 0,
+        "correlation": 0.9995
+      }
+    ]
+  },
+  {
+    "id": "osu-crossing-field",
+    "status": "aligned",
+    "lagMs": 0,
+    "correlation": 0.9991,
+    "segments": [
+      {
+        "position": 0,
+        "lagMs": 0,
+        "correlation": 0.9995
+      },
+      {
+        "position": 0.5,
+        "lagMs": 0,
+        "correlation": 0.999
+      },
+      {
+        "position": 0.9,
+        "lagMs": 0,
+        "correlation": 0.9988
+      }
+    ]
+  },
+  {
+    "id": "osu-disappearance-of-hatsune-miku",
+    "status": "aligned",
+    "lagMs": 0,
+    "correlation": 0.9981,
+    "segments": [
+      {
+        "position": 0,
+        "lagMs": 0,
+        "correlation": 0.999
+      },
+      {
+        "position": 0.5,
+        "lagMs": 0,
+        "correlation": 0.9973
+      },
+      {
+        "position": 0.9,
+        "lagMs": 0,
+        "correlation": 0.9982
+      }
+    ]
+  },
+  {
+    "id": "osu-everything-will-freeze",
+    "status": "aligned",
+    "lagMs": 0,
+    "correlation": 0.9992,
+    "segments": [
+      {
+        "position": 0,
+        "lagMs": 0,
+        "correlation": 0.9995
+      },
+      {
+        "position": 0.5,
+        "lagMs": 0,
+        "correlation": 0.9991
+      },
+      {
+        "position": 0.9,
+        "lagMs": 0,
+        "correlation": 0.9991
+      }
+    ]
+  },
+  {
+    "id": "osu-exit-this-earths-atomosphere",
+    "status": "aligned",
+    "lagMs": 0,
+    "correlation": 0.9989,
+    "segments": [
+      {
+        "position": 0,
+        "lagMs": 0,
+        "correlation": 0.9997
+      },
+      {
+        "position": 0.5,
+        "lagMs": 0,
+        "correlation": 0.9991
+      },
+      {
+        "position": 0.9,
+        "lagMs": 0,
+        "correlation": 0.9983
+      }
+    ]
+  },
+  {
+    "id": "osu-freedom-dive",
+    "status": "aligned",
+    "lagMs": 0,
+    "correlation": 0.9989,
+    "segments": [
+      {
+        "position": 0,
+        "lagMs": 0,
+        "correlation": 0.9996
+      },
+      {
+        "position": 0.5,
+        "lagMs": 0,
+        "correlation": 0.9986
+      },
+      {
+        "position": 0.9,
+        "lagMs": 0,
+        "correlation": 0.9984
+      }
+    ]
+  },
+  {
+    "id": "osu-future-candy",
+    "status": "aligned",
+    "lagMs": 0,
+    "correlation": 0.9991,
+    "segments": [
+      {
+        "position": 0,
+        "lagMs": 0,
+        "correlation": 0.9988
+      },
+      {
+        "position": 0.5,
+        "lagMs": 0,
+        "correlation": 0.9993
+      },
+      {
+        "position": 0.9,
+        "lagMs": 0,
+        "correlation": 0.9994
+      }
+    ]
+  },
+  {
+    "id": "osu-galaxy-collapse",
+    "status": "aligned",
+    "lagMs": 0,
+    "correlation": 0.9992,
+    "segments": [
+      {
+        "position": 0,
+        "lagMs": 0,
+        "correlation": 0.9997
+      },
+      {
+        "position": 0.5,
+        "lagMs": 0,
+        "correlation": 0.9993
+      },
+      {
+        "position": 0.9,
+        "lagMs": 0,
+        "correlation": 0.9986
+      }
+    ]
+  },
+  {
+    "id": "osu-genryuu-kaiko",
+    "status": "aligned",
+    "lagMs": 0,
+    "correlation": 0.9982,
+    "segments": [
+      {
+        "position": 0,
+        "lagMs": 0,
+        "correlation": 0.9982
+      },
+      {
+        "position": 0.5,
+        "lagMs": 0,
+        "correlation": 0.9983
+      },
+      {
+        "position": 0.9,
+        "lagMs": 0,
+        "correlation": 0.9982
+      }
+    ]
+  },
+  {
+    "id": "osu-kyouran-hey-kids",
+    "status": "aligned",
+    "lagMs": 0,
+    "correlation": 0.9993,
+    "segments": [
+      {
+        "position": 0,
+        "lagMs": 0,
+        "correlation": 0.9995
+      },
+      {
+        "position": 0.5,
+        "lagMs": 0,
+        "correlation": 0.9994
+      },
+      {
+        "position": 0.9,
+        "lagMs": 0,
+        "correlation": 0.9985
+      }
+    ]
+  },
+  {
+    "id": "osu-no-title",
+    "status": "aligned",
+    "lagMs": 0,
+    "correlation": 0.9996,
+    "segments": [
+      {
+        "position": 0,
+        "lagMs": 0,
+        "correlation": 0.9999
+      },
+      {
+        "position": 0.5,
+        "lagMs": 0,
+        "correlation": 0.9993
+      },
+      {
+        "position": 0.9,
+        "lagMs": 0,
+        "correlation": 0.9992
+      }
+    ]
+  },
+  {
+    "id": "osu-the-big-black",
+    "status": "aligned",
+    "lagMs": 0,
+    "correlation": 0.9955,
+    "segments": [
+      {
+        "position": 0,
+        "lagMs": 0,
+        "correlation": 0.9969
+      },
+      {
+        "position": 0.5,
+        "lagMs": 0,
+        "correlation": 0.9909
+      },
+      {
+        "position": 0.9,
+        "lagMs": 0,
+        "correlation": 0.9962
+      }
+    ]
+  },
+  {
+    "id": "osu-through-the-fire-and-flames",
+    "status": "aligned",
+    "lagMs": 0,
+    "correlation": 0.9992,
+    "segments": [
+      {
+        "position": 0,
+        "lagMs": 0,
+        "correlation": 0.999
+      },
+      {
+        "position": 0.5,
+        "lagMs": 0,
+        "correlation": 0.9991
+      },
+      {
+        "position": 0.9,
+        "lagMs": 0,
+        "correlation": 0.9991
+      }
+    ]
+  },
+  {
+    "id": "osu-yomi-yori",
+    "status": "aligned",
+    "lagMs": 0,
+    "correlation": 0.999,
+    "segments": [
+      {
+        "position": 0,
+        "lagMs": 0,
+        "correlation": 0.999
+      },
+      {
+        "position": 0.5,
+        "lagMs": 0,
+        "correlation": 0.9994
+      },
+      {
+        "position": 0.9,
+        "lagMs": 0,
+        "correlation": 0.9993
+      }
+    ]
+  }
+]

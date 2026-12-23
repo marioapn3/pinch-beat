@@ -29,7 +29,7 @@ Kontrol: cubit jempol + jari sesuai lane. Keyboard cadangan `D F J K` (skor tida
 
 ### Paket A7X lokal
 
-Delapan paket dari katalog [Chorus Encore](https://www.enchor.us/) sudah diunduh untuk workspace ini:
+Sembilan paket dari katalog [Chorus Encore](https://www.enchor.us/) sudah diunduh untuk workspace ini:
 
 | Lagu | Charter | Halaman sumber | Folder lokal |
 |---|---|---|---|
@@ -41,6 +41,7 @@ Delapan paket dari katalog [Chorus Encore](https://www.enchor.us/) sudah diunduh
 | So Far Away | Nea7x | [Chart](https://www.enchor.us/chart/8f7c5d06af84b00babd82a3ec7000db2) | `public/songs/a7x/so-far-away/` |
 | Buried Alive | Dan0whX | [Chart](https://www.enchor.us/chart/b6fe7e46b14ee996b5cf482b25cbf867) | `public/songs/a7x/buried-alive/` |
 | Beast and the Harlot | SnoctheSpookBoy | [Chart](https://www.enchor.us/chart/c7e4742f72a2eb6eb55622df1962b764) | `public/songs/a7x/beast-and-the-harlot/` |
+| Seize the Day | Nea7x | [Chart](https://www.enchor.us/chart/15c479facb69844309f46ebbdc848880) | `public/songs/a7x/seize-the-day/` |
 
 Setiap folder berisi audio asli `song.opus`, salinan MP3 untuk pemutaran browser, `notes.chart`,
 `song.ini`, dan `album.jpg`. Paket dengan stem terpisah (Almost Easy, So Far Away, Beast and the Harlot) menyimpan
@@ -48,8 +49,8 @@ semua stem asli; MP3-nya merupakan gabungan stem agar vokal dan seluruh instrume
 Semua lagu otomatis muncul di Song Selection jika `song.mp3` tersedia.
 Jika file lokal tidak tersedia pada checkout lain, lagu tidak ditampilkan.
 
-**Chart asli belum dipakai:** game masih menganalisis audio untuk menghasilkan not secara otomatis.
-File `notes.chart` disimpan sebagai bahan integrasi berikutnya, bukan dataset berlisensi terbuka.
+Game menggunakan timestamp chart asli, lalu mengurangi kepadatan dan mengadaptasi pola ke empat lane.
+Seize the Day memakai audio dari paket chart yang sama; MP3 lama tetap tersimpan tanpa diubah.
 
 Paket ini berisi musik komersial, bukan lagu bebas lisensi. Paket baru Beast and the Harlot di-ignore Git;
 jangan sertakan paket ini saat deploy karena semua isi `public/` tetap dapat disajikan oleh Next.js.
@@ -65,7 +66,7 @@ MP3 Seize the Day yang sudah dilacak Git sebelumnya tetap perlu dikeluarkan dari
 
 Audio sudah terdaftar di Song Selection. Mungkin Nanti dan Beraksi memiliki stem terpisah yang
 digabung menjadi `song.mp3`; chart aslinya berformat `notes.mid`. Melompat Lebih Tinggi memakai
-`notes.chart`. Keduanya belum dibaca oleh game; gameplay tetap menggunakan not otomatis dari audio.
+`notes.chart`. Semua timestamp chart ini sekarang digunakan oleh game.
 
 Folder `public/songs/indonesia/` di-ignore Git. Jangan sertakan musik komersial dalam deploy publik
 tanpa hak distribusi yang sesuai. Metadata, sampul, chart, dan audio asli disimpan lokal bersama MP3.
@@ -79,14 +80,21 @@ ditambahkan ke pilihan lagu. Jika punya MP3-nya, gunakan tombol impor untuk berm
 15 lagu pilihan sudah tersedia lokal di `public/songs/osu/`, termasuk FREEDOM DiVE,
 Blue Zenith, Galaxy Collapse, dan No title. Pilih genre **osu! Collection** di Song Selection.
 Daftar lengkap, sumber paket, dan format chart ada di [sumber lagu osu!](docs/osu-song-sources.md).
-Audio dapat dimainkan; chart asli belum digunakan oleh game. Paket di-ignore Git dan tidak
+Audio dan timestamp chart asli sudah digunakan oleh game. Paket tidak
 boleh disertakan dalam deploy publik tanpa hak distribusi yang sesuai.
 
 ## Beatmap
 
-Dibuat otomatis per difficulty dari lagu (`buildChart`): target not per detik, jeda minimal, lompatan lane, dan
-timing window diatur di `DIFFICULTIES`. Not panjang (>= 0,8 detik di melodi) jadi hold note. Jalankan `make test`
-setelah mengubahnya: test memastikan semua beatmap bawaan secara fisik bisa dimainkan.
+27 lagu lokal menggunakan chart asli `.chart`, `.mid`, atau `.osu`, diproses oleh
+`node --experimental-strip-types scripts/prepare-beatmaps.ts` (membutuhkan ffprobe).
+Hasilnya ada di `public/beatmaps/` dan registry `lib/authored-charts.ts`. Game memakai timestamp
+tersebut, bukan hasil deteksi lonjakan volume. `buildChart` mengurangi kepadatan tanpa menggeser
+waktu awal not, merangkum chord menjadi satu cubitan, dan mengadaptasi pola ke empat lane.
+Tiga lagu synth menggunakan event komposisinya sendiri. Impor MP3 tanpa chart tetap memakai
+analisis otomatis dan ditandai **Not otomatis** di Song Selection.
+
+Lihat [audit per lagu](docs/song-sync-audit.md) untuk sumber, hasil pemeriksaan, dan batas validasi.
+Jalankan `make test` setelah perubahan parser atau beatmap.
 
 Semua difficulty memakai toleransi yang sama: Perfect ±180 ms, Great ±300 ms, Good ±420 ms,
 dan penalti miss 5 HP. Hard menargetkan 2,8 not/detik dengan laju not 1,4×; Expert 4 not/detik

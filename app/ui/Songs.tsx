@@ -16,7 +16,7 @@ export default function Songs(p: {
   const [query, setQuery] = useState("");
   const [genre, setGenre] = useState("Semua");
   const [notice, setNotice] = useState("");
-  const [meta, setMeta] = useState<{ id: string; bpm?: number; duration: number; notes: number } | null>(null);
+  const [meta, setMeta] = useState<{ id: string; bpm?: number; duration: number; notes: number; chart: string } | null>(null);
   const progress = useMemo(loadProgress, []);
 
   const genres = ["Semua", ...new Set(p.songs.map((s) => s.genre))];
@@ -35,7 +35,8 @@ export default function Songs(p: {
         const loaded = await audio.load(song);
         if (dead) return;
         const candidates = song.track ? candidatesOf(song.track) : loaded.candidates!;
-        setMeta({ id: song.id, bpm: song.track?.bpm ?? loaded.bpm, duration: loaded.buffer.duration, notes: buildChart(candidates, p.difficulty).length });
+        setMeta({ id: song.id, bpm: song.track?.bpm ?? loaded.bpm, duration: loaded.buffer.duration, notes: buildChart(candidates, p.difficulty).length,
+          chart: song.track ? "Komposisi asli" : loaded.chartSource ? "Chart lagu" : "Not otomatis" });
         await audio.play(song);
       } catch (e) {
         if (!dead) setNotice(`Gagal memuat ${song.title}: ${(e as Error).message}`);
@@ -107,6 +108,7 @@ export default function Songs(p: {
             <div><dt>BPM</dt><dd>{song.track?.bpm ?? `~${known?.bpm ?? song.bpm ?? "…"}`}</dd></div>
             <div><dt>Durasi</dt><dd>{duration ? clock(duration) : "…"}</dd></div>
             <div><dt>Not</dt><dd>{known?.notes ?? "…"}</dd></div>
+            <div><dt>Beatmap</dt><dd>{known?.chart ?? "…"}</dd></div>
             <div><dt>Best</dt><dd>{best ? best.score.toLocaleString("id-ID") : "–"}</dd></div>
             <div><dt>Rank</dt><dd>{best?.rank ?? "–"}</dd></div>
           </dl>

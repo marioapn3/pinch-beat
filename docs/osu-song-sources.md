@@ -33,7 +33,7 @@ Paket osu! menyimpan file `.osu`, audio asli bernama `original.*`, dan gambar la
 Semua paket menyediakan `song.mp3` untuk game; stem terpisah digabung menjadi audio lengkap.
 Sampul bawaan digunakan jika paket tidak menyertakan gambar.
 
-**Gameplay masih menggunakan not otomatis dari analisis audio.** Chart Clone Hero dan osu!
-belum dibaca sebagai beatmap permainan. Paket ini bukan satu dataset berlisensi terbuka;
+**Gameplay menggunakan timestamp chart asli**, diadaptasi ke empat lane dan kepadatan tiap difficulty.
+Lihat [audit sinkronisasi per lagu](song-sync-audit.md). Paket ini bukan satu dataset berlisensi terbuka;
 jangan sertakan musik dalam deploy publik tanpa hak distribusi yang sesuai. Git ignore
 tidak mencegah Next.js menyajikan file di `public/`.

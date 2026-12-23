@@ -3,6 +3,8 @@ import { analyze } from "./chart.ts";
 import { MENU_TRACK, compose, trackLength, type Song, type Sound, type Track } from "./songs.ts";
 import type { Candidate } from "./chart.ts";
 import { importedSongs, type Settings } from "./store.ts";
+import { AUTHORED_CHARTS } from "./authored-charts.ts";
+import type { SourceChart } from "./source-chart.ts";
 
 const hz = (midi: number) => 440 * 2 ** ((midi - 69) / 12);
 let noiseBuffer: AudioBuffer | undefined;
@@ -72,7 +74,7 @@ export async function decodeAndAnalyze(ctx: BaseAudioContext, bytes: ArrayBuffer
   return { buffer, ...analyze(mono, buffer.sampleRate / step) };
 }
 
-export type Loaded = { buffer: AudioBuffer; candidates?: Candidate[]; bpm?: number };
+export type Loaded = { buffer: AudioBuffer; candidates?: Candidate[]; bpm?: number; chartSource?: string };
 export type Music = { gain: GainNode; source: AudioBufferSourceNode };
 
 class Audio {
@@ -146,6 +148,16 @@ class Audio {
       const saved = (await importedSongs()).find((s) => s.id === song.id);
       if (!saved) throw new Error("Lagu impor tidak ditemukan");
       bytes = await saved.blob.arrayBuffer();
+    }
+    const authored = AUTHORED_CHARTS[song.id];
+    if (authored) {
+      const [buffer, response] = await Promise.all([this.ctx.decodeAudioData(bytes), fetch(authored.url)]);
+      if (!response.ok) throw new Error(`Chart ${song.title}: HTTP ${response.status}`);
+      const chart: SourceChart = await response.json();
+      if (chart.version !== 1 || !chart.candidates?.length || chart.candidates.some((c) =>
+        !Number.isFinite(c.time) || c.time < 0 || c.time > buffer.duration + 0.1 || !Number.isFinite(c.dur) || c.dur < 0
+      )) throw new Error(`Chart ${song.title} tidak valid`);
+      return { buffer, candidates: chart.candidates, bpm: chart.bpm, chartSource: chart.source };
     }
     return decodeAndAnalyze(this.ctx, bytes);
   }

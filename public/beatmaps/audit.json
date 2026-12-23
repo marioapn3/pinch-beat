@@ -1,0 +1,434 @@
+[
+  {
+    "id": "a7x-afterlife",
+    "file": "notes.chart",
+    "source": ".chart ExpertSingle",
+    "duration": 354.426667,
+    "first": 2.208968411751712,
+    "last": 338.2563095050071,
+    "events": 1621,
+    "counts": [
+      235,
+      399,
+      941,
+      1059,
+      1402
+    ]
+  },
+  {
+    "id": "a7x-almost-easy",
+    "file": "notes.chart",
+    "source": ".chart ExpertSingle",
+    "duration": 237.466125,
+    "first": 2.7509947648291835,
+    "last": 233.48718863548132,
+    "events": 1113,
+    "counts": [
+      163,
+      279,
+      569,
+      927,
+      959
+    ]
+  },
+  {
+    "id": "a7x-bat-country",
+    "file": "notes.chart",
+    "source": ".chart ExpertSingle",
+    "duration": 315.213333,
+    "first": 2.0168067226890756,
+    "last": 305.3774512496832,
+    "events": 1322,
+    "counts": [
+      199,
+      344,
+      826,
+      948,
+      1248
+    ]
+  },
+  {
+    "id": "a7x-beast-and-the-harlot",
+    "file": "notes.chart",
+    "source": ".chart ExpertSingle",
+    "duration": 361.947583,
+    "first": 4.600014285586978,
+    "last": 334.8057885349029,
+    "events": 1728,
+    "counts": [
+      222,
+      389,
+      729,
+      1248,
+      1646
+    ]
+  },
+  {
+    "id": "a7x-buried-alive",
+    "file": "notes.chart",
+    "source": ".chart ExpertSingle",
+    "duration": 406.783167,
+    "first": 2.5714285714285716,
+    "last": 402,
+    "events": 1667,
+    "counts": [
+      263,
+      424,
+      1095,
+      1258,
+      1491
+    ]
+  },
+  {
+    "id": "a7x-hail-to-the-king",
+    "file": "notes.chart",
+    "source": ".chart ExpertSingle",
+    "duration": 308.909438,
+    "first": 4.067796610169491,
+    "last": 296.6949152542373,
+    "events": 972,
+    "counts": [
+      195,
+      344,
+      684,
+      723,
+      943
+    ]
+  },
+  {
+    "id": "a7x-nightmare",
+    "file": "notes.chart",
+    "source": ".chart ExpertSingle",
+    "duration": 373.064,
+    "first": 2.5667625637680076,
+    "last": 360.2590702560757,
+    "events": 1444,
+    "counts": [
+      252,
+      429,
+      996,
+      1052,
+      1323
+    ]
+  },
+  {
+    "id": "a7x-seize-the-day",
+    "file": "notes.chart",
+    "source": ".chart ExpertSingle",
+    "duration": 334.733333,
+    "first": 2.307692307692308,
+    "last": 329.73626373626377,
+    "events": 1201,
+    "counts": [
+      199,
+      321,
+      862,
+      887,
+      993
+    ]
+  },
+  {
+    "id": "a7x-so-far-away",
+    "file": "notes.chart",
+    "source": ".chart ExpertSingle",
+    "duration": 333.249792,
+    "first": 6.118421052631579,
+    "last": 326.3008811159538,
+    "events": 543,
+    "counts": [
+      151,
+      220,
+      395,
+      479,
+      534
+    ]
+  },
+  {
+    "id": "indonesia-beraksi",
+    "file": "notes.mid",
+    "source": "MIDI PART GUITAR 96",
+    "duration": 208.770896,
+    "first": 4.528304,
+    "last": 204.056699,
+    "events": 615,
+    "counts": [
+      141,
+      241,
+      529,
+      615,
+      615
+    ]
+  },
+  {
+    "id": "indonesia-melompat-lebih-tinggi",
+    "file": "notes.chart",
+    "source": ".chart ExpertSingle",
+    "duration": 198.31,
+    "first": 2.907598302118078,
+    "last": 197.00775096001112,
+    "events": 926,
+    "counts": [
+      126,
+      223,
+      465,
+      779,
+      861
+    ]
+  },
+  {
+    "id": "indonesia-mungkin-nanti",
+    "file": "notes.mid",
+    "source": "MIDI PART GUITAR 96",
+    "duration": 328.220958,
+    "first": 7.463348999999999,
+    "last": 325.96401978958306,
+    "events": 990,
+    "counts": [
+      223,
+      384,
+      895,
+      979,
+      990
+    ]
+  },
+  {
+    "id": "osu-blue-zenith",
+    "file": "xi - Blue Zenith (Asphyxia) [FOUR DIMENSIONS].osu",
+    "source": "osu! mode 0",
+    "duration": 260.075102,
+    "first": 2.234,
+    "last": 248.234,
+    "events": 1970,
+    "counts": [
+      173,
+      297,
+      692,
+      988,
+      1179
+    ]
+  },
+  {
+    "id": "osu-cant-defeat-airman",
+    "file": "Team.Nekokan - Airman ga Taosenai ([-E S I A-]) [Absolute Victory].osu",
+    "source": "osu! mode 1",
+    "duration": 232.542041,
+    "first": 3.65,
+    "last": 220.7,
+    "events": 1649,
+    "counts": [
+      153,
+      262,
+      611,
+      873,
+      1270
+    ]
+  },
+  {
+    "id": "osu-crossing-field",
+    "file": "notes.mid",
+    "source": "MIDI PART GUITAR 96",
+    "duration": 253.853333,
+    "first": 4.1935400000000005,
+    "last": 240.0032225,
+    "events": 1024,
+    "counts": [
+      162,
+      279,
+      535,
+      948,
+      995
+    ]
+  },
+  {
+    "id": "osu-disappearance-of-hatsune-miku",
+    "file": "Hatsune Miku - Hatsune Miku no Shoushitsu (DJPop) [Uninstall].osu",
+    "source": "osu! mode 0",
+    "duration": 150.83102,
+    "first": 25.967,
+    "last": 142.529,
+    "events": 547,
+    "counts": [
+      83,
+      142,
+      330,
+      383,
+      481
+    ]
+  },
+  {
+    "id": "osu-everything-will-freeze",
+    "file": "notes.chart",
+    "source": ".chart ExpertSingle",
+    "duration": 198.556854,
+    "first": 3,
+    "last": 194,
+    "events": 1425,
+    "counts": [
+      129,
+      225,
+      532,
+      692,
+      1152
+    ]
+  },
+  {
+    "id": "osu-exit-this-earths-atomosphere",
+    "file": "Camellia - Exit This Earth's Atomosphere (Spectator) [Esocape Velocity].osu",
+    "source": "osu! mode 2",
+    "duration": 332.017392,
+    "first": 1.979,
+    "last": 328.097,
+    "events": 2246,
+    "counts": [
+      229,
+      393,
+      794,
+      1309,
+      1453
+    ]
+  },
+  {
+    "id": "osu-freedom-dive",
+    "file": "notes.mid",
+    "source": "MIDI PART GUITAR 96",
+    "duration": 273.571688,
+    "first": 6.094176,
+    "last": 260.999664,
+    "events": 3258,
+    "counts": [
+      180,
+      307,
+      715,
+      942,
+      1533
+    ]
+  },
+  {
+    "id": "osu-future-candy",
+    "file": "notes.chart",
+    "source": ".chart ExpertSingle",
+    "duration": 214.339625,
+    "first": 2.6666666666666665,
+    "last": 207.33333333333334,
+    "events": 1402,
+    "counts": [
+      139,
+      241,
+      543,
+      819,
+      934
+    ]
+  },
+  {
+    "id": "osu-galaxy-collapse",
+    "file": "Kurokotei - Galaxy Collapse (Mat) [Cataclysmic Hypernova].osu",
+    "source": "osu! mode 3",
+    "duration": 405.603265,
+    "first": 0.013,
+    "last": 401.63,
+    "events": 3398,
+    "counts": [
+      276,
+      472,
+      1118,
+      1535,
+      2390
+    ]
+  },
+  {
+    "id": "osu-genryuu-kaiko",
+    "file": "Halozy - Genryuu Kaiko (pkk) [Death Melody].osu",
+    "source": "osu! mode 0",
+    "duration": 307.354399,
+    "first": 1.95,
+    "last": 301.602,
+    "events": 1040,
+    "counts": [
+      207,
+      357,
+      681,
+      953,
+      953
+    ]
+  },
+  {
+    "id": "osu-kyouran-hey-kids",
+    "file": "notes.chart",
+    "source": ".chart ExpertSingle",
+    "duration": 250.180292,
+    "first": 2,
+    "last": 246.85915492957747,
+    "events": 1487,
+    "counts": [
+      173,
+      293,
+      689,
+      984,
+      1476
+    ]
+  },
+  {
+    "id": "osu-no-title",
+    "file": "Reol - No title (Sakaue Nachi) [+title-].osu",
+    "source": "osu! mode 0",
+    "duration": 246.413356,
+    "first": 2.486,
+    "last": 214.886,
+    "events": 1073,
+    "counts": [
+      150,
+      257,
+      572,
+      854,
+      1027
+    ]
+  },
+  {
+    "id": "osu-the-big-black",
+    "file": "The Quick Brown Fox - The Big Black (Blue Dragon) [WHO'S AFRAID OF THE BIG BLACK].osu",
+    "source": "osu! mode 0",
+    "duration": 144.21551,
+    "first": 6.966,
+    "last": 138.523,
+    "events": 744,
+    "counts": [
+      93,
+      160,
+      311,
+      531,
+      546
+    ]
+  },
+  {
+    "id": "osu-through-the-fire-and-flames",
+    "file": "notes.chart",
+    "source": ".chart ExpertSingle",
+    "duration": 441.236979,
+    "first": 2.2602062438197486,
+    "last": 439.311676832055,
+    "events": 3953,
+    "counts": [
+      289,
+      516,
+      1150,
+      1747,
+      2212
+    ]
+  },
+  {
+    "id": "osu-yomi-yori",
+    "file": "notes.chart",
+    "source": ".chart ExpertSingle",
+    "duration": 498.973625,
+    "first": 1.1320754716981132,
+    "last": 485.5305810756832,
+    "events": 3142,
+    "counts": [
+      314,
+      552,
+      1185,
+      1218,
+      2175
+    ]
+  }
+]
