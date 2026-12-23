@@ -16,6 +16,14 @@ type View = "splash" | "menu" | "songs" | "calibration" | "game" | "results" | "
 
 // an MP3 the player dropped into public/songs/ (git-ignored)
 const LOCAL: Song = { id: "seize-the-day", title: "Seize the Day", artist: "Avenged Sevenfold (file lokal)", genre: "Lokal", art: "/art/local.svg", url: "/songs/seize-the-day.mp3" };
+const LOCAL_SONGS: Song[] = [LOCAL, ...[
+  { id: "nightmare", title: "Nightmare" },
+  { id: "afterlife", title: "Afterlife" },
+  { id: "hail-to-the-king", title: "Hail to the King" },
+].map(({ id, title }) => ({
+  id: `a7x-${id}`, title, artist: "Avenged Sevenfold (file lokal)", genre: "Metal",
+  art: `/songs/a7x/${id}/album.jpg`, url: `/songs/a7x/${id}/song.mp3`,
+}))];
 
 export default function Page() {
   const [view, setView] = useState<View>("splash");
@@ -36,11 +44,14 @@ export default function Page() {
   }), []);
 
   const loadLibrary = useCallback(async () => {
-    const local = await fetch(LOCAL.url!, { method: "HEAD" }).then((r) => r.ok, () => false);
+    const local = await Promise.all(LOCAL_SONGS.map(async (song) => {
+      const exists = await fetch(song.url!, { method: "HEAD" }).then((r) => r.ok, () => false);
+      return exists ? [song] : [];
+    }));
     const imported = await importedSongs().catch(() => []);
     setSongs([
       ...SONGS,
-      ...(local ? [LOCAL] : []),
+      ...local.flat(),
       ...imported.map((s) => ({ id: s.id, title: s.title, artist: "Lagu impor", genre: "Impor", art: "/art/local.svg", bpm: s.bpm, duration: s.duration })),
     ]);
   }, []);
