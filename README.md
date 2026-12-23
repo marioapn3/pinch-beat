@@ -29,16 +29,22 @@ Kontrol: cubit jempol + jari sesuai lane. Keyboard cadangan `D F J K` (skor tida
 
 ### Paket A7X lokal
 
-Tiga paket dari katalog [Chorus Encore](https://www.enchor.us/) sudah diunduh untuk workspace ini:
+Tujuh paket dari katalog [Chorus Encore](https://www.enchor.us/) sudah diunduh untuk workspace ini:
 
 | Lagu | Charter | Halaman sumber | Folder lokal |
 |---|---|---|---|
 | Nightmare | SanicStudios | [Chart](https://www.enchor.us/chart/33d8a9d1a59d192ff58605864a03bd11) | `public/songs/a7x/nightmare/` |
 | Afterlife | Peddy | [Chart](https://www.enchor.us/chart/519c4f76fce4f4d2716e558600f67754) | `public/songs/a7x/afterlife/` |
 | Hail to the King | Dan0whX | [Chart](https://www.enchor.us/chart/eeb9321cbc982d61225512cde15e8f48) | `public/songs/a7x/hail-to-the-king/` |
+| Bat Country | Nea7x | [Chart](https://www.enchor.us/chart/53b1fb4e4e73dbc9b3434c28d93bf5d6) | `public/songs/a7x/bat-country/` |
+| Almost Easy | Neversoft & JohnieCanine | [Chart](https://www.enchor.us/chart/fc43561aea9f1d7205acf601494c1774) | `public/songs/a7x/almost-easy/` |
+| So Far Away | Nea7x | [Chart](https://www.enchor.us/chart/8f7c5d06af84b00babd82a3ec7000db2) | `public/songs/a7x/so-far-away/` |
+| Buried Alive | Dan0whX | [Chart](https://www.enchor.us/chart/b6fe7e46b14ee996b5cf482b25cbf867) | `public/songs/a7x/buried-alive/` |
 
 Setiap folder berisi audio asli `song.opus`, salinan MP3 untuk pemutaran browser, `notes.chart`,
-`song.ini`, dan `album.jpg`. Ketiga lagu otomatis muncul di Song Selection jika `song.mp3` tersedia.
+`song.ini`, dan `album.jpg`. Paket dengan stem terpisah (Almost Easy dan So Far Away) menyimpan
+semua stem asli; MP3-nya merupakan gabungan stem agar vokal dan seluruh instrumen terdengar.
+Semua lagu otomatis muncul di Song Selection jika `song.mp3` tersedia.
 Jika file lokal tidak tersedia pada checkout lain, lagu tidak ditampilkan.
 
 **Chart asli belum dipakai:** game masih menganalisis audio untuk menghasilkan not secara otomatis.

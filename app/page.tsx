@@ -20,6 +20,10 @@ const LOCAL_SONGS: Song[] = [LOCAL, ...[
   { id: "nightmare", title: "Nightmare" },
   { id: "afterlife", title: "Afterlife" },
   { id: "hail-to-the-king", title: "Hail to the King" },
+  { id: "bat-country", title: "Bat Country" },
+  { id: "almost-easy", title: "Almost Easy" },
+  { id: "so-far-away", title: "So Far Away" },
+  { id: "buried-alive", title: "Buried Alive" },
 ].map(({ id, title }) => ({
   id: `a7x-${id}`, title, artist: "Avenged Sevenfold (file lokal)", genre: "Metal",
   art: `/songs/a7x/${id}/album.jpg`, url: `/songs/a7x/${id}/song.mp3`,

@@ -2,7 +2,3 @@ node_modules/
 .next/
 public/wasm/
 next-env.d.ts
-
-# Local music and downloaded chart bundles; keep out of version control.
-*.mp3
-public/songs/a7x/

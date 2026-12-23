@@ -1,3 +1,1 @@
-*.mp3
-# temporary, for testing: remove this line to keep the song off Vercel
-!public/songs/seize-the-day.mp3
+
