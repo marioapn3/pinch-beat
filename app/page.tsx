@@ -24,9 +24,17 @@ const LOCAL_SONGS: Song[] = [LOCAL, ...[
   { id: "almost-easy", title: "Almost Easy" },
   { id: "so-far-away", title: "So Far Away" },
   { id: "buried-alive", title: "Buried Alive" },
+  { id: "beast-and-the-harlot", title: "Beast and the Harlot" },
 ].map(({ id, title }) => ({
   id: `a7x-${id}`, title, artist: "Avenged Sevenfold (file lokal)", genre: "Metal",
   art: `/songs/a7x/${id}/album.jpg`, url: `/songs/a7x/${id}/song.mp3`,
+})), ...[
+  { id: "melompat-lebih-tinggi", title: "Melompat Lebih Tinggi", artist: "Sheila On 7" },
+  { id: "mungkin-nanti", title: "Mungkin Nanti (Alexandria Soundtrack)", artist: "Peterpan" },
+  { id: "beraksi", title: "Beraksi", artist: "Kotak" },
+].map(({ id, title, artist }) => ({
+  id: `indonesia-${id}`, title, artist: `${artist} (file lokal)`, genre: "Rock Indonesia",
+  art: `/songs/indonesia/${id}/album.jpg`, url: `/songs/indonesia/${id}/song.mp3`,
 }))];
 
 export default function Page() {

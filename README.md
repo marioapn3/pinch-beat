@@ -29,7 +29,7 @@ Kontrol: cubit jempol + jari sesuai lane. Keyboard cadangan `D F J K` (skor tida
 
 ### Paket A7X lokal
 
-Tujuh paket dari katalog [Chorus Encore](https://www.enchor.us/) sudah diunduh untuk workspace ini:
+Delapan paket dari katalog [Chorus Encore](https://www.enchor.us/) sudah diunduh untuk workspace ini:
 
 | Lagu | Charter | Halaman sumber | Folder lokal |
 |---|---|---|---|
@@ -40,9 +40,10 @@ Tujuh paket dari katalog [Chorus Encore](https://www.enchor.us/) sudah diunduh u
 | Almost Easy | Neversoft & JohnieCanine | [Chart](https://www.enchor.us/chart/fc43561aea9f1d7205acf601494c1774) | `public/songs/a7x/almost-easy/` |
 | So Far Away | Nea7x | [Chart](https://www.enchor.us/chart/8f7c5d06af84b00babd82a3ec7000db2) | `public/songs/a7x/so-far-away/` |
 | Buried Alive | Dan0whX | [Chart](https://www.enchor.us/chart/b6fe7e46b14ee996b5cf482b25cbf867) | `public/songs/a7x/buried-alive/` |
+| Beast and the Harlot | SnoctheSpookBoy | [Chart](https://www.enchor.us/chart/c7e4742f72a2eb6eb55622df1962b764) | `public/songs/a7x/beast-and-the-harlot/` |
 
 Setiap folder berisi audio asli `song.opus`, salinan MP3 untuk pemutaran browser, `notes.chart`,
-`song.ini`, dan `album.jpg`. Paket dengan stem terpisah (Almost Easy dan So Far Away) menyimpan
+`song.ini`, dan `album.jpg`. Paket dengan stem terpisah (Almost Easy, So Far Away, Beast and the Harlot) menyimpan
 semua stem asli; MP3-nya merupakan gabungan stem agar vokal dan seluruh instrumen terdengar.
 Semua lagu otomatis muncul di Song Selection jika `song.mp3` tersedia.
 Jika file lokal tidak tersedia pada checkout lain, lagu tidak ditampilkan.
@@ -50,9 +51,28 @@ Jika file lokal tidak tersedia pada checkout lain, lagu tidak ditampilkan.
 **Chart asli belum dipakai:** game masih menganalisis audio untuk menghasilkan not secara otomatis.
 File `notes.chart` disimpan sebagai bahan integrasi berikutnya, bukan dataset berlisensi terbuka.
 
-Paket ini berisi musik komersial, bukan lagu bebas lisensi. Folder `public/songs/a7x/` di-ignore Git;
+Paket ini berisi musik komersial, bukan lagu bebas lisensi. Paket baru Beast and the Harlot di-ignore Git;
 jangan sertakan paket ini saat deploy karena semua isi `public/` tetap dapat disajikan oleh Next.js.
 MP3 Seize the Day yang sudah dilacak Git sebelumnya tetap perlu dikeluarkan dari distribusi publik.
+
+### Paket rock Indonesia lokal
+
+| Lagu | Artis | Charter | Halaman sumber | Folder lokal |
+|---|---|---|---|---|
+| Melompat Lebih Tinggi | Sheila On 7 | R.Bayu.F | [Chart](https://www.enchor.us/chart/a14f00a33f90240de30722663b96c00f) | `public/songs/indonesia/melompat-lebih-tinggi/` |
+| Mungkin Nanti (Alexandria Soundtrack) | Peterpan | Niv47 | [Chart](https://www.enchor.us/chart/b3755679ce42529bbbae20ed2a0521ff) | `public/songs/indonesia/mungkin-nanti/` |
+| Beraksi | Kotak | Niv47 | [Chart](https://www.enchor.us/chart/7f44839e74a2aa44764f4f51effde823) | `public/songs/indonesia/beraksi/` |
+
+Audio sudah terdaftar di Song Selection. Mungkin Nanti dan Beraksi memiliki stem terpisah yang
+digabung menjadi `song.mp3`; chart aslinya berformat `notes.mid`. Melompat Lebih Tinggi memakai
+`notes.chart`. Keduanya belum dibaca oleh game; gameplay tetap menggunakan not otomatis dari audio.
+
+Folder `public/songs/indonesia/` di-ignore Git. Jangan sertakan musik komersial dalam deploy publik
+tanpa hak distribusi yang sesuai. Metadata, sampul, chart, dan audio asli disimpan lokal bersama MP3.
+
+Dari daftar 10 lagu yang diminta, 8 sudah tersedia. Dewa 19 — Separuh Nafas dan Nidji — Hapus Aku
+belum ditemukan dalam pencarian katalog Chorus Encore maupun pencarian web. Keduanya belum
+ditambahkan ke pilihan lagu. Jika punya MP3-nya, gunakan tombol impor untuk bermain dengan not otomatis.
 
 ## Beatmap
 

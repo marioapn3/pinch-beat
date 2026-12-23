@@ -2,3 +2,7 @@ node_modules/
 .next/
 public/wasm/
 next-env.d.ts
+
+# Downloaded local song bundles.
+public/songs/a7x/beast-and-the-harlot/
+public/songs/indonesia/
