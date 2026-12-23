@@ -8,7 +8,7 @@ const chart = [{ time: 1, lane: 0, dur: 0 }, { time: 2, lane: 1, dur: 1 }, { tim
 
 test("all difficulties use Easy timing judgments and miss penalty", () => {
   for (const level of LEVELS) {
-    for (const [offset, expected] of [[0.1, "PERFECT"], [0.18, "GREAT"], [0.28, "GOOD"], [0.34, null]] as const) {
+    for (const [offset, expected] of [[0.16, "PERFECT"], [0.26, "GREAT"], [0.38, "GOOD"], [0.44, null]] as const) {
       for (const direction of [-1, 1]) {
         const r = newRun([chart[0]], level);
         const time = 1 + direction * offset;
@@ -17,9 +17,17 @@ test("all difficulties use Easy timing judgments and miss penalty", () => {
       }
     }
     const missed = newRun([chart[0]], level);
-    assert.deepEqual(update(missed, 1.31), []);
-    assert.deepEqual(update(missed, 1.33), [0]);
+    assert.deepEqual(update(missed, 1.41), []);
+    assert.deepEqual(update(missed, 1.43), [0]);
     assert.equal(missed.health, 95);
+  }
+});
+test("overlapping windows judge the closest note in a fast chart", () => {
+  for (const level of LEVELS) {
+    const run = newRun([{ time: 1, lane: 0, dur: 0 }, { time: 1.32, lane: 0, dur: 0 }], level);
+    assert.equal(press(run, 0, 1.3), "PERFECT");
+    assert.equal(run.notes[0].state, "wait");
+    assert.equal(run.notes[1].state, "done");
   }
 });
 test("holding pays, early release breaks combo", () => {

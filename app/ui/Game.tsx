@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { audio, type Music } from "@/lib/audio";
-import { buildChart, type Candidate, type Difficulty } from "@/lib/chart";
+import { buildChart, DIFFICULTIES, type Candidate, type Difficulty } from "@/lib/chart";
 import { accuracy, newRun, press, rank, release, update, type Run } from "@/lib/game";
 import { Highway } from "@/lib/render";
 import { candidatesOf, type Song } from "@/lib/songs";
@@ -176,7 +176,8 @@ export default function Game(p: {
         const theme = THEMES.find((x) => x.id === s.theme) ?? THEMES[0];
         const finger = tracker.lane === null ? -1 : tracker.toLane(tracker.lane);
         highway.draw(g, w, h, {
-          run, t: time - (s.visualOffset / 1000) * rate, duration: length, travel: (1.9 / s.speed) * rate,
+          run, t: time - (s.visualOffset / 1000) * rate, duration: length,
+          travel: (1.9 / (s.speed * DIFFICULTIES[p.difficulty].scroll)) * rate,
           level: audio.level(), pressed: [0, 1, 2, 3].map((i) => i === finger || keys.has(i)),
           labels: [0, 1, 2, 3].map((i) => FINGERS[tracker.toLane(i)]), keys: ["D", "F", "J", "K"],
           accent: theme.a, accent2: theme.b, flat: s.view === "flat", low: s.quality === "low", reduced: s.reducedMotion,

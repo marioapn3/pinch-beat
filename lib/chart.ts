@@ -2,15 +2,16 @@
 export type Candidate = { time: number; strength: number; pitch: number; dur: number };
 export type Note = { time: number; lane: number; dur: number };
 
-// Every difficulty uses Easy's timing tolerance and miss penalty.
-const JUDGMENT_RULES = { windows: [0.13, 0.22, 0.32], damage: 5 } as const;
+// Difficulty changes note density and travel speed; judgment stays equally forgiving.
+const JUDGMENT_RULES = { windows: [0.18, 0.3, 0.42], damage: 5 } as const;
 
 // nps = notes per second aimed for; gap = minimum seconds between notes; windows = PERFECT, GREAT, GOOD
 export const DIFFICULTIES = {
-  Easy: { nps: 0.7, gap: 0.9, sameGap: 1.2, maxStep: 1, ...JUDGMENT_RULES },
-  Normal: { nps: 1.2, gap: 0.45, sameGap: 0.8, maxStep: 2, ...JUDGMENT_RULES },
-  Hard: { nps: 1.8, gap: 0.3, sameGap: 0.55, maxStep: 3, ...JUDGMENT_RULES },
-  Expert: { nps: 2.5, gap: 0.24, sameGap: 0.45, maxStep: 3, ...JUDGMENT_RULES },
+  Easy: { nps: 0.7, gap: 0.9, sameGap: 1.2, maxStep: 1, scroll: 1, ...JUDGMENT_RULES },
+  Normal: { nps: 1.2, gap: 0.45, sameGap: 0.8, maxStep: 2, scroll: 1, ...JUDGMENT_RULES },
+  Hard: { nps: 2.8, gap: 0.2, sameGap: 0.4, maxStep: 3, scroll: 1.4, ...JUDGMENT_RULES },
+  Expert: { nps: 4, gap: 0.14, sameGap: 0.3, maxStep: 3, scroll: 1.85, ...JUDGMENT_RULES },
+  Hell: { nps: 6, gap: 0.09, sameGap: 0.22, maxStep: 3, scroll: 2.5, ...JUDGMENT_RULES },
 } as const;
 export type Difficulty = keyof typeof DIFFICULTIES;
 export const LEVELS = Object.keys(DIFFICULTIES) as Difficulty[];
@@ -47,7 +48,9 @@ export function buildChart(candidates: Candidate[], difficulty: Difficulty): Not
       if (lane === prev.lane && c.time - prev.time < d.sameGap) lane = lane === 3 ? 2 : lane + 1;
     }
     pitch = c.pitch;
-    const dur = c.dur >= 0.8 ? +Math.min(c.dur, 1.6).toFixed(3) : 0;
+    // Shorter holds leave room for the faster runs of notes at higher levels.
+    const holdCap = difficulty === "Hell" ? 0.4 : difficulty === "Expert" ? 0.8 : difficulty === "Hard" ? 1.2 : 1.6;
+    const dur = c.dur >= 0.8 ? +Math.min(c.dur, holdCap).toFixed(3) : 0;
     free = c.time + dur + d.gap;
     notes.push({ time: c.time, lane, dur });
   }

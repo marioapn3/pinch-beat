@@ -88,6 +88,12 @@ Dibuat otomatis per difficulty dari lagu (`buildChart`): target not per detik, j
 timing window diatur di `DIFFICULTIES`. Not panjang (>= 0,8 detik di melodi) jadi hold note. Jalankan `make test`
 setelah mengubahnya: test memastikan semua beatmap bawaan secara fisik bisa dimainkan.
 
+Semua difficulty memakai toleransi yang sama: Perfect ±180 ms, Great ±300 ms, Good ±420 ms,
+dan penalti miss 5 HP. Hard menargetkan 2,8 not/detik dengan laju not 1,4×; Expert 4 not/detik
+dengan laju 1,85×; Hell 6 not/detik dengan laju 2,5×. Laju ini dikalikan pengaturan kecepatan not,
+tanpa mempercepat audio. Jumlah not aktual mengikuti kandidat yang terdeteksi pada lagu.
+Hold di level tinggi dipersingkat agar tersedia ruang untuk lebih banyak not.
+
 ## Efek suara
 
 Semua SFX disintesis di `audio.sfx()` (`lib/audio.ts`). Untuk ganti dengan file, decode sekali lalu putar ke `sfxBus`.

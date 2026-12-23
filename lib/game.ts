@@ -47,7 +47,16 @@ function judge(r: Run, j: Judge) {
 /** A pinch on `lane` at song time `t`. A stray pinch costs nothing. */
 export function press(r: Run, lane: number, t: number): Judge | null {
   const [perfect, great, good] = DIFFICULTIES[r.difficulty].windows;
-  const note = r.notes.find((n) => n.state === "wait" && n.lane === lane && Math.abs(n.time - t) <= good);
+  // Wide windows can overlap in fast charts: award the closest pending note.
+  let note: Live | undefined;
+  let closest = Infinity;
+  for (const n of r.notes) {
+    const offset = Math.abs(n.time - t);
+    if (n.state === "wait" && n.lane === lane && offset <= good && offset < closest) {
+      note = n;
+      closest = offset;
+    }
+  }
   if (!note) return null;
   const off = Math.abs(note.time - t);
   const j = off <= perfect ? "PERFECT" : off <= great ? "GREAT" : "GOOD";

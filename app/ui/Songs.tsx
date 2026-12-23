@@ -112,7 +112,7 @@ export default function Songs(p: {
           </dl>
           <Choice label="Difficulty" value={p.difficulty} options={LEVELS.map((l) => [l, l] as const)} onChange={p.onDifficulty} />
           <Choice label="Tampilan" value={p.view} options={[["3d", "3D Highway"], ["flat", "Flat"]]} onChange={p.onView} />
-          <p className="hint">Target ±{DIFFICULTIES[p.difficulty].nps} not/detik · Perfect ±{Math.round(DIFFICULTIES[p.difficulty].windows[0] * 1000)} ms</p>
+          <p className="hint">Target ±{DIFFICULTIES[p.difficulty].nps} not/detik · Laju not {DIFFICULTIES[p.difficulty].scroll}× · Perfect ±{Math.round(DIFFICULTIES[p.difficulty].windows[0] * 1000)} ms</p>
           {p.practice !== null && (
             <Choice label="Kecepatan lagu" value={p.practice} options={[[0.5, "50%"], [0.75, "75%"], [1, "100%"]]} onChange={p.onPractice} />
           )}
