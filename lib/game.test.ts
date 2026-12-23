@@ -10,7 +10,7 @@ test("judgments follow the timing windows", () => {
   const r = newRun(chart, "Normal");
   assert.equal(press(r, 0, 1.05), "PERFECT");
   assert.equal(press(r, 0, 1.05), null);
-  assert.equal(press(r, 1, 2.15), "GOOD");
+  assert.equal(press(r, 1, 2.22), "GOOD");
   assert.equal(press(r, 2, 3.89), "GREAT");
 });
 test("holding pays, early release breaks combo", () => {
