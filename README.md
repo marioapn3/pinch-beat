@@ -2,7 +2,7 @@
 
 Rhythm game satu tangan lewat webcam. `make install && make dev`, buka http://localhost:3000.
 
-Kontrol: cubit jempol + jari sesuai lane. Keyboard cadangan `D F J K` (skor tidak disimpan), `Esc` pause.
+Kontrol: cubit jempol + jari sesuai lane. Keyboard cadangan `D F J K` (skor tidak disimpan), `Esc` pause, `~` ulangi lagu.
 
 ## Struktur
 
@@ -73,6 +73,14 @@ tanpa hak distribusi yang sesuai. Metadata, sampul, chart, dan audio asli disimp
 Dari daftar 10 lagu yang diminta, 8 sudah tersedia. Dewa 19 — Separuh Nafas dan Nidji — Hapus Aku
 belum ditemukan dalam pencarian katalog Chorus Encore maupun pencarian web. Keduanya belum
 ditambahkan ke pilihan lagu. Jika punya MP3-nya, gunakan tombol impor untuk bermain dengan not otomatis.
+
+### Koleksi lagu osu!
+
+15 lagu pilihan sudah tersedia lokal di `public/songs/osu/`, termasuk FREEDOM DiVE,
+Blue Zenith, Galaxy Collapse, dan No title. Pilih genre **osu! Collection** di Song Selection.
+Daftar lengkap, sumber paket, dan format chart ada di [sumber lagu osu!](docs/osu-song-sources.md).
+Audio dapat dimainkan; chart asli belum digunakan oleh game. Paket di-ignore Git dan tidak
+boleh disertakan dalam deploy publik tanpa hak distribusi yang sesuai.
 
 ## Beatmap
 

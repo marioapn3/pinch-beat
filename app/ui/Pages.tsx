@@ -30,6 +30,13 @@ export function Results(p: {
     return () => (cancelAnimationFrame(frame), clearTimeout(timer));
   }, [run]);
 
+  const retry = p.onRetry;
+  useEffect(() => {
+    const key = (e: KeyboardEvent) => e.code === "Backquote" && !e.repeat && retry();
+    addEventListener("keydown", key);
+    return () => removeEventListener("keydown", key);
+  }, [retry]);
+
   const saved = !p.practice && !p.result.assisted;
   const diff = run.score - (p.previous?.score ?? 0);
   return (
@@ -58,7 +65,7 @@ export function Results(p: {
         </div>
       </div>
       <nav className="row">
-        <button className="btn big primary" onClick={p.onRetry}>Retry</button>
+        <button className="btn big primary" onClick={p.onRetry}>Retry (~)</button>
         <button className="btn big" onClick={p.onNext}>Next Song</button>
         <button className="btn big" onClick={p.onSongs}>Song Selection</button>
       </nav>

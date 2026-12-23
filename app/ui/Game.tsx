@@ -97,6 +97,8 @@ export default function Game(p: {
       const offPinch = tracker.onPinch((e) => (e.type === "press" ? down(e.lane) : up(e.lane)));
       const keyLane = (code: string) => Math.max(KEYS.indexOf(code), DIGITS.indexOf(code));
       const keydown = (e: KeyboardEvent) => {
+        // the `~ key restarts, whether playing or paused
+        if (e.code === "Backquote") return void (!e.repeat && p.onRetry());
         if (e.code === "Escape") return state === "paused" ? controls.current.resume() : pause();
         const lane = keyLane(e.code);
         if (lane < 0 || e.repeat) return;
@@ -219,7 +221,7 @@ export default function Game(p: {
           <h2>PAUSED</h2>
           {t.state === "error" && <p role="alert">{t.message}</p>}
           <button className="btn big" autoFocus onClick={() => controls.current.resume()}>Lanjut</button>
-          <button className="btn big" onClick={p.onRetry}>Ulangi</button>
+          <button className="btn big" onClick={p.onRetry}>Ulangi (~)</button>
           <button className="btn big" onClick={p.onQuit}>Keluar</button>
         </div>
       )}

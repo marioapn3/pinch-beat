@@ -2,4 +2,3 @@ node_modules/
 .next/
 public/wasm/
 next-env.d.ts
-

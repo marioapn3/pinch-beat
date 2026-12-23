@@ -3,6 +3,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { audio } from "@/lib/audio";
 import type { Difficulty } from "@/lib/chart";
+import { OSU_SONGS } from "@/lib/osu-songs";
 import { SONGS, type Song } from "@/lib/songs";
 import { DEFAULTS, THEMES, importedSongs, loadSettings, record, saveSettings, type Best, type Settings } from "@/lib/store";
 import { tracker } from "@/lib/tracker";
@@ -16,7 +17,7 @@ type View = "splash" | "menu" | "songs" | "calibration" | "game" | "results" | "
 
 // an MP3 the player dropped into public/songs/ (git-ignored)
 const LOCAL: Song = { id: "seize-the-day", title: "Seize the Day", artist: "Avenged Sevenfold (file lokal)", genre: "Lokal", art: "/art/local.svg", url: "/songs/seize-the-day.mp3" };
-const LOCAL_SONGS: Song[] = [LOCAL, ...[
+const LOCAL_SONGS: Song[] = [LOCAL, ...OSU_SONGS, ...[
   { id: "nightmare", title: "Nightmare" },
   { id: "afterlife", title: "Afterlife" },
   { id: "hail-to-the-king", title: "Hail to the King" },
