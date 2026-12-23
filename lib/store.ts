@@ -6,7 +6,7 @@ export const DEFAULTS = {
   master: 0.8, music: 0.8, sfx: 0.7, mute: false, hitSound: true,
   camera: "", webcam: true, camX: 16, camY: 90,
   sensitivity: 1, inputOffset: 120, visualOffset: 0, speed: 1,
-  reverseLanes: false, quality: "high" as "high" | "low", reducedMotion: false, fps: false, theme: "neon",
+  view: "3d" as "3d" | "flat", reverseLanes: false, quality: "high" as "high" | "low", reducedMotion: false, fps: false, theme: "neon",
 };
 export type Settings = typeof DEFAULTS;
 

@@ -177,7 +177,7 @@ export default function Game(p: {
           run, t: time - (s.visualOffset / 1000) * rate, duration: length, travel: (1.9 / s.speed) * rate,
           level: audio.level(), pressed: [0, 1, 2, 3].map((i) => i === finger || keys.has(i)),
           labels: [0, 1, 2, 3].map((i) => FINGERS[tracker.toLane(i)]), keys: ["D", "F", "J", "K"],
-          accent: theme.a, accent2: theme.b, low: s.quality === "low", reduced: s.reducedMotion,
+          accent: theme.a, accent2: theme.b, flat: s.view === "flat", low: s.quality === "low", reduced: s.reducedMotion,
           fps: s.fps ? Math.round(fps) : null,
         }, dt);
       };

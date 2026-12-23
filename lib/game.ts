@@ -10,7 +10,7 @@ export function newRun(chart: Note[], difficulty: Difficulty, noFail = false) {
   return {
     notes: chart.map((n): Live => ({ ...n, state: "wait" })),
     difficulty, noFail,
-    score: 0, combo: 0, maxCombo: 0, health: 100, failed: false,
+    score: 0, errors: [] as number[], combo: 0, maxCombo: 0, health: 100, failed: false,
     counts: { PERFECT: 0, GREAT: 0, GOOD: 0, MISS: 0 },
   };
 }
@@ -52,6 +52,7 @@ export function press(r: Run, lane: number, t: number): Judge | null {
   const off = Math.abs(note.time - t);
   const j = off <= perfect ? "PERFECT" : off <= great ? "GREAT" : "GOOD";
   note.state = note.dur ? "hold" : "done";
+  r.errors.push(t - note.time); // negative = early
   judge(r, j);
   return j;
 }

@@ -131,6 +131,7 @@ export default function Page() {
         {view === "menu" && <Menu settings={settings} onPlay={() => openSongs(null)} onPractice={() => openSongs(0.75)} go={setView} />}
         {view === "songs" && (
           <Songs songs={songs} selected={song.id} difficulty={difficulty} practice={practice}
+            view={settings.view} onView={(view) => update({ view })}
             onSelect={setSelected} onDifficulty={setDifficulty} onPractice={setPractice}
             onPlay={playSelected} onBack={menu} onLibraryChange={loadLibrary} />
         )}

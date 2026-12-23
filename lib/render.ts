@@ -1,4 +1,5 @@
 // Canvas highway: perspective lanes, notes, receptors, particles and HUD.
+import { DIFFICULTIES } from "./chart.ts";
 import { accuracy, multiplier, type Judge, type Run } from "./game.ts";
 import { LANE_COLORS } from "./tracker.ts";
 
@@ -8,7 +9,7 @@ const JUDGE_COLOR: Record<Judge, string> = { PERFECT: "#fff27a", GREAT: "#6dffb0
 export type View = {
   run: Run; t: number; duration: number; travel: number; // seconds a note is on screen
   level: number; pressed: boolean[]; labels: string[]; keys: string[];
-  accent: string; accent2: string; low: boolean; reduced: boolean; fps: number | null;
+  accent: string; accent2: string; flat: boolean; low: boolean; reduced: boolean; fps: number | null;
 };
 
 export class Highway {
@@ -25,6 +26,7 @@ export class Highway {
   private display = this.font("--display");
   private body = this.font("--body");
   private h = 0;
+  private flat = false;
 
   hit(lane: number, judge: Judge, combo: number, v: { low: boolean; reduced: boolean }) {
     this.popup = { judge, age: 0 };
@@ -46,19 +48,20 @@ export class Highway {
     if (!reduced) this.shake = 1;
   }
 
-  private line = () => this.h * 0.84;
-  private top = () => this.h * 0.12;
+  private line = () => this.h * (this.flat ? 0.8 : 0.84);
+  private top = () => (this.flat ? 0 : this.h * 0.12);
   /** depth 0 = horizon, 1 = hit line */
   private y = (depth: number) => this.top() + (this.line() - this.top()) * depth;
-  private scale = (depth: number) => 0.3 + 0.7 * depth;
+  private scale = (depth: number) => (this.flat ? 1 : 0.3 + 0.7 * depth);
   private x(lane: number, depth: number) {
-    const width = Math.min(this.w * 0.92, 720);
+    const width = Math.min(this.w * 0.92, this.flat ? 440 : 720);
     return this.w / 2 + (lane - 2) * (width / 4) * this.scale(depth);
   }
 
   draw(g: CanvasRenderingContext2D, w: number, h: number, v: View, dt: number) {
     this.w = w;
     this.h = h;
+    this.flat = v.flat;
     const { run } = v;
     g.save();
     g.clearRect(0, 0, w, h);
@@ -75,7 +78,7 @@ export class Highway {
       this.shake = Math.max(0, this.shake - dt * 5);
     }
 
-    const bottom = 1.19;
+    const bottom = this.flat ? 1.3 : 1.19;
     const quad = (from: number, to: number) => {
       g.beginPath();
       g.moveTo(this.x(from, 0), this.y(0));
@@ -135,15 +138,25 @@ export class Highway {
       g.lineWidth = 4;
       if (!v.low) [g.shadowColor, g.shadowBlur] = [LANE_COLORS[lane], on ? 40 : 12];
       g.beginPath();
-      g.ellipse(x, this.line(), unit * (on ? 1.12 : 1), unit * 0.45, 0, 0, Math.PI * 2);
+      // flat view: diamond pads under the line, like keyboard rhythm games
+      const pad = this.flat ? this.line() + unit * 0.55 : this.line();
+      if (this.flat) {
+        const size = unit * (on ? 0.5 : 0.44);
+        g.moveTo(x, pad - size);
+        g.lineTo(x + size, pad);
+        g.lineTo(x, pad + size);
+        g.lineTo(x - size, pad);
+        g.closePath();
+      } else g.ellipse(x, pad, unit * (on ? 1.12 : 1), unit * 0.45, 0, 0, Math.PI * 2);
       g.fill();
       g.stroke();
       g.shadowBlur = 0;
       g.fillStyle = on ? "#fff" : "#aeb4d6";
       g.textAlign = "center";
       g.font = `600 ${Math.max(11, Math.min(16, unit * 0.34))}px ${this.body}`;
-      g.fillText(v.labels[lane].toUpperCase(), x, this.line() + unit * 0.45 + 22);
-      g.fillText(v.keys[lane], x, this.line() + unit * 0.45 + 40);
+      const label = this.line() + unit * (this.flat ? 1.05 : 0.45);
+      g.fillText(v.labels[lane].toUpperCase(), x, label + 20);
+      g.fillText(v.keys[lane], x, label + 38);
     }
 
     // far notes first
@@ -164,6 +177,12 @@ export class Highway {
         g.lineTo(x(head) + half(head), this.y(head));
         g.lineTo(x(head) - half(head), this.y(head));
         g.fill();
+      }
+      if (this.flat) {
+        const width = this.x(1, 1) - this.x(0, 1) - 4;
+        g.fillStyle = color;
+        g.fillRect(this.x(n.lane, 1) + 2, this.y(head) - 14, width, 28);
+        continue;
       }
       const s = this.scale(head);
       const x = this.x(n.lane + 0.5, head);
@@ -191,6 +210,37 @@ export class Highway {
     g.globalAlpha = 1;
     this.hud(g, v, dt);
     g.restore();
+  }
+
+  /** Judgment tally beside the lanes and an early/late error bar, flat view only. */
+  private stats(g: CanvasRenderingContext2D, v: View) {
+    const { counts, errors, difficulty } = v.run;
+    const right = this.x(4, 1) + 24;
+    g.font = `600 15px ${this.body}`;
+    if (this.w - right > 140)
+      (["PERFECT", "GREAT", "GOOD", "MISS"] as const).forEach((judge, i) => {
+        const y = this.h * 0.45 + i * 24;
+        g.fillStyle = JUDGE_COLOR[judge];
+        g.textAlign = "left";
+        g.fillText(judge, right, y);
+        g.fillStyle = "#fff";
+        g.textAlign = "right";
+        g.fillText(String(counts[judge]), right + 120, y);
+      });
+    const [perfect, great, good] = DIFFICULTIES[difficulty].windows;
+    const half = 130;
+    const y = this.h - 14;
+    for (const [window, color] of [[good, JUDGE_COLOR.GOOD], [great, JUDGE_COLOR.GREAT], [perfect, JUDGE_COLOR.PERFECT]] as const) {
+      g.fillStyle = color;
+      g.fillRect(this.w / 2 - (window / good) * half, y, (window / good) * half * 2, 5);
+    }
+    // last 12 hits, newest brightest
+    errors.slice(-12).forEach((error, i, recent) => {
+      g.globalAlpha = (i + 1) / recent.length;
+      g.fillStyle = "#fff";
+      g.fillRect(this.w / 2 + Math.max(-1, Math.min(1, error / good)) * half - 1, y - 6, 2, 17);
+    });
+    g.globalAlpha = 1;
   }
 
   private hud(g: CanvasRenderingContext2D, v: View, dt: number) {
@@ -229,6 +279,9 @@ export class Highway {
       const { judge, age } = this.popup;
       g.globalAlpha = Math.max(0, 1 - Math.max(0, age - 0.35) * 4);
       text(judge, w / 2, h * 0.52 - (v.reduced ? 0 : Math.min(age, 0.3) * 40), judge === "PERFECT" ? 36 : 30, JUDGE_COLOR[judge]);
+      const error = run.errors.at(-1) ?? 0;
+      const hint = judge === "MISS" ? "LATE" : judge === "PERFECT" ? "" : error < 0 ? "EARLY" : "LATE";
+      if (v.flat && hint) text(hint, w / 2, h * 0.52 - 52, 14, "#ffb36b");
       this.popup.age += dt;
       g.globalAlpha = 1;
       if (age > 0.6) this.popup = undefined;
@@ -240,6 +293,7 @@ export class Highway {
       g.globalAlpha = 1;
       if ((this.milestone.age += dt) > 1) this.milestone = undefined;
     }
+    if (v.flat) this.stats(g, v);
     if (v.fps !== null) text(`${v.fps} FPS`, w - 16, h - 16, 12, "#aeb4d6", "right");
   }
 }

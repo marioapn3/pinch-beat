@@ -10,6 +10,7 @@ import { Choice, Screen, clock } from "./shared";
 export default function Songs(p: {
   songs: Song[]; selected: string; difficulty: Difficulty; practice: number | null;
   onSelect: (id: string) => void; onDifficulty: (d: Difficulty) => void; onPractice: (rate: number) => void;
+  view: "3d" | "flat"; onView: (v: "3d" | "flat") => void;
   onPlay: () => void; onBack: () => void; onLibraryChange: () => Promise<void>;
 }) {
   const [query, setQuery] = useState("");
@@ -110,6 +111,7 @@ export default function Songs(p: {
             <div><dt>Rank</dt><dd>{best?.rank ?? "–"}</dd></div>
           </dl>
           <Choice label="Difficulty" value={p.difficulty} options={LEVELS.map((l) => [l, l] as const)} onChange={p.onDifficulty} />
+          <Choice label="Tampilan" value={p.view} options={[["3d", "3D Highway"], ["flat", "Flat"]]} onChange={p.onView} />
           <p className="hint">Target ±{DIFFICULTIES[p.difficulty].nps} not/detik · Perfect ±{Math.round(DIFFICULTIES[p.difficulty].windows[0] * 1000)} ms</p>
           {p.practice !== null && (
             <Choice label="Kecepatan lagu" value={p.practice} options={[[0.5, "50%"], [0.75, "75%"], [1, "100%"]]} onChange={p.onPractice} />

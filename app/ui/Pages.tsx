@@ -141,6 +141,7 @@ export function SettingsScreen(p: { settings: Settings; update: (s: Partial<Sett
           <CameraPanel {...p} />
           <Toggle label="Tampilkan webcam" value={s.webcam} onChange={(webcam) => p.update({ webcam })} />
           <h2>Tampilan</h2>
+          <Choice label="Tampilan lane" value={s.view} options={[["3d", "3D Highway"], ["flat", "Flat"]]} onChange={(view) => p.update({ view })} />
           <Choice label="Grafis" value={s.quality} options={[["high", "High"], ["low", "Low"]]} onChange={(quality) => p.update({ quality })} />
           <Toggle label="Reduced motion" value={s.reducedMotion} onChange={(reducedMotion) => p.update({ reducedMotion })} />
           <Toggle label="FPS counter" value={s.fps} onChange={(fps) => p.update({ fps })} />
