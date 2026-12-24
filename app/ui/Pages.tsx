@@ -158,7 +158,7 @@ export function SettingsScreen(p: { settings: Settings; update: (s: Partial<Sett
               const need = THEMES.find((t) => t.id === theme)!.needs;
               if (!need || unlocked.includes(need)) p.update({ theme });
             }} />
-          <button className="btn" onClick={() => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen())}>Toggle fullscreen</button>
+          <button className="btn" onClick={() => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.())}>Toggle fullscreen</button>
           <button className="btn ghost" onClick={() => p.update(DEFAULTS)}>Reset settings</button>
         </div>
       </div>

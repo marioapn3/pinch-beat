@@ -11,7 +11,7 @@ import Game, { type Finished } from "./ui/Game";
 import { Credits, Results, Scores, SettingsScreen } from "./ui/Pages";
 import { Calibration, Tutorial } from "./ui/Setup";
 import Songs from "./ui/Songs";
-import { useTracker } from "./ui/shared";
+import { isTouch, useTracker } from "./ui/shared";
 
 type View = "splash" | "menu" | "songs" | "calibration" | "game" | "results" | "tutorial" | "scores" | "settings" | "credits";
 
@@ -109,7 +109,8 @@ export default function Page() {
   const openSongs = (rate: number | null) => (setPractice(rate), setView("songs"));
   const startGame = () => (setAttempt((n) => n + 1), setView("game"));
   const playSelected = () => {
-    if (calibrated.current) return startGame();
+    // touch players need no camera calibration unless they turned the camera on
+    if (calibrated.current || (isTouch() && tracker.state !== "ready")) return startGame();
     setView("calibration");
   };
 
@@ -193,7 +194,7 @@ function Menu(p: { settings: Settings; onPlay: () => void; onPractice: () => voi
         <button className={`btn ghost status ${t.state}`} onClick={() => (t.state === "ready" ? t.stop() : t.start(p.settings.camera))}>
           {t.state === "ready" ? "Kamera siap (klik untuk matikan)" : t.state === "off" ? "Kamera mati (klik untuk nyalakan)" : t.message}
         </button>
-        <button className="btn ghost" onClick={() => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen())}>Fullscreen</button>
+        <button className="btn ghost" onClick={() => (document.fullscreenElement ? document.exitFullscreen() : document.documentElement.requestFullscreen?.())}>Fullscreen</button>
       </footer>
     </section>
   );
@@ -256,14 +257,14 @@ function CamView(p: { settings: Settings; update: (s: Partial<Settings>) => void
   return (
     // draggable while playing; docked in a free corner on the setup screens so it covers no controls
     <div className={p.view === "game" ? "cam" : "cam docked"} title={p.view === "game" ? "Geser untuk memindahkan" : undefined}
-      style={{ visibility: shown ? "visible" : "hidden", ...(p.view === "game" && { left: `min(${at.x}px, calc(100vw - 220px))`, top: `min(${at.y}px, calc(100vh - 170px))` }) }}
+      style={{ visibility: shown ? "visible" : "hidden", ...(p.view === "game" && { left: `min(${at.x}px, calc(100vw - var(--cam)))`, top: `min(${at.y}px, calc(100vh - var(--cam) * 0.77))` }) }}
       onPointerDown={(e) => {
         if (p.view !== "game") return;
         e.currentTarget.setPointerCapture(e.pointerId);
         const box = e.currentTarget.getBoundingClientRect();
         setDrag({ x: box.left, y: box.top, dx: e.clientX - box.left, dy: e.clientY - box.top });
       }}
-      onPointerMove={(e) => drag && setDrag({ ...drag, x: clamp(e.clientX - drag.dx, innerWidth - 220), y: clamp(e.clientY - drag.dy, innerHeight - 170) })}
+      onPointerMove={(e) => drag && setDrag({ ...drag, x: clamp(e.clientX - drag.dx, innerWidth - e.currentTarget.offsetWidth), y: clamp(e.clientY - drag.dy, innerHeight - e.currentTarget.offsetHeight) })}
       onPointerUp={() => { if (drag) p.update({ camX: drag.x, camY: drag.y }); setDrag(null); }}>
       <div>
         <video ref={video} muted playsInline />

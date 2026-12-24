@@ -56,6 +56,16 @@ buatan charter atau latensi perangkat pemain.
 - Chart yang hilang/rusak pada lagu terdaftar menampilkan error, tidak diam-diam diganti analisis volume.
 - Skor lama masih disimpan; jumlah/pola not baru berbeda sehingga skor lama tidak langsung sebanding.
 
+## Pemeriksaan Chrome
+
+Chrome berhasil mendekode 27 MP3, mengambil chart pasangannya, dan memvalidasi timestamp
+terhadap durasi audio hasil decode. Song Selection kemudian dibuka dan setiap satu dari
+30 lagu dipilih: 27 menampilkan **Chart lagu**, tiga synth menampilkan **Komposisi asli**,
+semuanya memiliki not. Hasil dicatat di `public/beatmaps/browser-audit.json`.
+
+26 tes dan pemeriksaan TypeScript lolos. Pemutaran tidak dinilai dengan mendengarkan setiap
+lagu; pemeriksaan ini membuktikan jalur data, timeline audio, dan pemakaian chart asli.
+
 ## Jalankan ulang
 
 ```sh

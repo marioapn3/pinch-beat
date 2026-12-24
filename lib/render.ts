@@ -9,7 +9,7 @@ const JUDGE_COLOR: Record<Judge, string> = { PERFECT: "#fff27a", GREAT: "#6dffb0
 export type View = {
   run: Run; t: number; duration: number; travel: number; // seconds a note is on screen
   level: number; pressed: boolean[]; labels: string[]; keys: string[];
-  accent: string; accent2: string; flat: boolean; low: boolean; reduced: boolean; fps: number | null;
+  accent: string; accent2: string; flat: boolean; touch: boolean; camera: boolean; low: boolean; reduced: boolean; fps: number | null;
 };
 
 export class Highway {
@@ -27,6 +27,13 @@ export class Highway {
   private body = this.font("--body");
   private h = 0;
   private flat = false;
+  private touch = false;
+
+  /** Lane under a canvas x position, or null beside the highway. */
+  laneAt(px: number) {
+    const lane = Math.floor((px - this.x(0, 1)) / (this.x(1, 1) - this.x(0, 1)));
+    return lane >= 0 && lane < 4 ? lane : null;
+  }
 
   hit(lane: number, judge: Judge, combo: number, v: { low: boolean; reduced: boolean }) {
     this.popup = { judge, age: 0 };
@@ -48,13 +55,14 @@ export class Highway {
     if (!reduced) this.shake = 1;
   }
 
-  private line = () => this.h * (this.flat ? 0.8 : 0.84);
+  private line = () => (this.flat ? this.h - Math.max(110, Math.min(190, this.h * 0.16)) : this.h * 0.84);
   private top = () => (this.flat ? 0 : this.h * 0.12);
   /** depth 0 = horizon, 1 = hit line */
   private y = (depth: number) => this.top() + (this.line() - this.top()) * depth;
   private scale = (depth: number) => (this.flat ? 1 : 0.3 + 0.7 * depth);
   private x(lane: number, depth: number) {
-    const width = Math.min(this.w * 0.92, this.flat ? 440 : 720);
+    // fingers need wide lanes: edge to edge on a phone
+    const width = this.touch ? Math.min(this.w, 720) : Math.min(this.w * 0.92, this.flat ? 440 : 720);
     return this.w / 2 + (lane - 2) * (width / 4) * this.scale(depth);
   }
 
@@ -62,6 +70,7 @@ export class Highway {
     this.w = w;
     this.h = h;
     this.flat = v.flat;
+    this.touch = v.touch;
     const { run } = v;
     g.save();
     g.clearRect(0, 0, w, h);
@@ -122,42 +131,9 @@ export class Highway {
         g.stroke();
       }
     }
-    g.strokeStyle = "#fff";
-    g.lineWidth = 3;
-    g.beginPath();
-    g.moveTo(this.x(0, 1), this.line());
-    g.lineTo(this.x(4, 1), this.line());
-    g.stroke();
-
     const unit = (this.x(1, 1) - this.x(0, 1)) * 0.36;
-    for (let lane = 0; lane < 4; lane++) {
-      const x = this.x(lane + 0.5, 1);
-      const on = v.pressed[lane];
-      g.strokeStyle = LANE_COLORS[lane];
-      g.fillStyle = on ? LANE_COLORS[lane] : "rgba(0,0,0,0.55)";
-      g.lineWidth = 4;
-      if (!v.low) [g.shadowColor, g.shadowBlur] = [LANE_COLORS[lane], on ? 40 : 12];
-      g.beginPath();
-      // flat view: diamond pads under the line, like keyboard rhythm games
-      const pad = this.flat ? this.line() + unit * 0.55 : this.line();
-      if (this.flat) {
-        const size = unit * (on ? 0.5 : 0.44);
-        g.moveTo(x, pad - size);
-        g.lineTo(x + size, pad);
-        g.lineTo(x, pad + size);
-        g.lineTo(x - size, pad);
-        g.closePath();
-      } else g.ellipse(x, pad, unit * (on ? 1.12 : 1), unit * 0.45, 0, 0, Math.PI * 2);
-      g.fill();
-      g.stroke();
-      g.shadowBlur = 0;
-      g.fillStyle = on ? "#fff" : "#aeb4d6";
-      g.textAlign = "center";
-      g.font = `600 ${Math.max(11, Math.min(16, unit * 0.34))}px ${this.body}`;
-      const label = this.line() + unit * (this.flat ? 1.05 : 0.45);
-      g.fillText(v.labels[lane].toUpperCase(), x, label + 20);
-      g.fillText(v.keys[lane], x, label + 38);
-    }
+    if (this.flat) this.flatPads(g, v);
+    else this.roundPads(g, v, unit);
 
     // far notes first
     for (let i = run.notes.length - 1; i >= 0; i--) {
@@ -210,6 +186,66 @@ export class Highway {
     g.globalAlpha = 1;
     this.hud(g, v, dt);
     g.restore();
+  }
+
+  private roundPads(g: CanvasRenderingContext2D, v: View, unit: number) {
+    g.strokeStyle = "#fff";
+    g.lineWidth = 3;
+    g.beginPath();
+    g.moveTo(this.x(0, 1), this.line());
+    g.lineTo(this.x(4, 1), this.line());
+    g.stroke();
+    for (let lane = 0; lane < 4; lane++) {
+      const x = this.x(lane + 0.5, 1);
+      const on = v.pressed[lane];
+      g.strokeStyle = LANE_COLORS[lane];
+      g.fillStyle = on ? LANE_COLORS[lane] : "rgba(0,0,0,0.55)";
+      g.lineWidth = 4;
+      if (!v.low) [g.shadowColor, g.shadowBlur] = [LANE_COLORS[lane], on ? 40 : 12];
+      g.beginPath();
+      g.ellipse(x, this.line(), unit * (on ? 1.12 : 1), unit * 0.45, 0, 0, Math.PI * 2);
+      g.fill();
+      g.stroke();
+      g.shadowBlur = 0;
+      g.fillStyle = on ? "#fff" : "#aeb4d6";
+      g.textAlign = "center";
+      g.font = `600 ${Math.max(11, Math.min(16, unit * 0.34))}px ${this.body}`;
+      g.fillText(v.labels[lane].toUpperCase(), x, this.line() + unit * 0.45 + 20);
+      if (!v.touch) g.fillText(v.keys[lane], x, this.line() + unit * 0.45 + 38);
+    }
+  }
+
+  /** Keyboard-rhythm-game deck: thick judge line, dark panel, one big rounded diamond per lane. */
+  private flatPads(g: CanvasRenderingContext2D, v: View) {
+    const lane = this.x(1, 1) - this.x(0, 1);
+    const left = this.x(0, 1);
+    const line = this.line();
+    const panel = this.h - line;
+    g.fillStyle = "#1a1a1c";
+    g.fillRect(left, line, lane * 4, panel);
+    g.fillStyle = "#cfcfd4";
+    g.fillRect(left, line - 4, lane * 4, 9);
+    const size = Math.min(lane * 0.62, panel * 0.55);
+    for (let i = 0; i < 4; i++) {
+      g.fillStyle = "rgba(255,255,255,0.12)";
+      if (i) g.fillRect(left + i * lane - 1, line, 2, panel);
+      g.save();
+      g.translate(left + (i + 0.5) * lane, line + panel * 0.45);
+      g.rotate(Math.PI / 4);
+      const side = (size / Math.SQRT2) * (v.pressed[i] ? 1.12 : 1);
+      g.fillStyle = v.pressed[i] ? LANE_COLORS[i] : "#4a4a4e";
+      g.beginPath();
+      g.roundRect(-side / 2, -side / 2, side, side, side * 0.16);
+      g.fill();
+      g.restore();
+      // camera players still need to know which finger is which
+      if (!v.touch || v.camera) {
+        g.fillStyle = LANE_COLORS[i];
+        g.textAlign = "center";
+        g.font = `600 12px ${this.body}`;
+        g.fillText(v.labels[i].toUpperCase(), left + (i + 0.5) * lane, this.h - 28);
+      }
+    }
   }
 
   /** Judgment tally beside the lanes and an early/late error bar, flat view only. */
@@ -267,7 +303,8 @@ export class Highway {
     text(String(Math.round(this.shown)).padStart(7, "0"), w - 16, 40, (narrow ? 20 : 30) + this.bump * 3, "#fff", "right");
     text(`${(accuracy(run) * 100).toFixed(1)}%`, w - 16, 66, 16, v.accent2, "right");
     text(`×${multiplier(run.combo)}`, w - 16, 94, 22, v.accent, "right");
-    const barWidth = narrow ? 110 : 220;
+    // stop short of the highway when there is room beside it
+    const barWidth = narrow ? 110 : Math.max(110, Math.min(220, this.x(0, 1) - 32));
     text("ENERGY", 16, 62, 11, "#aeb4d6", "left");
     bar(16, 68, barWidth, 10, run.health / 100, run.health > 30 ? "#3ddc84" : "#ff5d5d");
 

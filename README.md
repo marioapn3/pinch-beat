@@ -3,6 +3,7 @@
 Rhythm game satu tangan lewat webcam. `make install && make dev`, buka http://localhost:3000.
 
 Kontrol: cubit jempol + jari sesuai lane. Keyboard cadangan `D F J K` (skor tidak disimpan), `Esc` pause, `~` ulangi lagu.
+Di HP/tablet: sentuh lane-nya (multi-touch, hold didukung), tanpa kamera.
 
 ## Struktur
 

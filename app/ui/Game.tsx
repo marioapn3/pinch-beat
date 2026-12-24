@@ -8,7 +8,7 @@ import { Highway } from "@/lib/render";
 import { candidatesOf, type Song } from "@/lib/songs";
 import { THEMES, type Settings } from "@/lib/store";
 import { FINGERS, tracker } from "@/lib/tracker";
-import { useTracker } from "./shared";
+import { isTouch, useTracker } from "./shared";
 
 export type Finished = { run: Run; rank: ReturnType<typeof rank>; accuracy: number; seconds: number; assisted: boolean };
 
@@ -29,6 +29,7 @@ export default function Game(p: {
   const onFinish = useRef(p.onFinish);
   onFinish.current = p.onFinish;
   const t = useTracker();
+  const [touch] = useState(isTouch);
 
   useEffect(() => {
     let dead = false;
@@ -38,6 +39,7 @@ export default function Game(p: {
     const rate = p.practice ?? 1;
     const highway = new Highway();
     const keys = new Set<number>();
+    const fingers = new Map<number, number>(); // pointerId -> lane
 
     async function main() {
       await audio.unlock();
@@ -61,7 +63,9 @@ export default function Game(p: {
 
       const songTime = () =>
         state !== "playing" ? position : position === 0 ? (ctx.currentTime - startAt) * rate : Math.max(position, (ctx.currentTime - startAt) * rate);
-      const judged = () => songTime() - (settings.current.inputOffset / 1000) * rate;
+      // only camera input arrives late; keys and touches are judged as they happen
+      let delayed = false;
+      const judged = () => songTime() - (delayed ? (settings.current.inputOffset / 1000) * rate : 0);
       const counting = () => (position - songTime()) > 0 || (ctx.currentTime - startAt) * rate < position;
 
       const resume = () => {
@@ -80,13 +84,15 @@ export default function Game(p: {
         audio.stopSong(music);
         audio.sfx("pause");
         for (const n of run.notes) if (n.state === "hold") n.state = "done";
+        fingers.clear();
         setCount(null);
         setPhase("paused");
       };
       controls.current = { pause, resume: () => (audio.sfx("resume"), resume()) };
 
-      const down = (lane: number) => {
+      const down = (lane: number, camera = false) => {
         if (state !== "playing" || counting()) return;
+        delayed = camera;
         const judge = press(run, lane, judged());
         if (!judge) return;
         highway.hit(lane, judge, run.combo, { low: settings.current.quality === "low", reduced: settings.current.reducedMotion });
@@ -94,7 +100,26 @@ export default function Game(p: {
         if (run.combo % 25 === 0) audio.sfx("milestone");
       };
       const up = (lane: number) => state === "playing" && release(run, lane, judged());
-      const offPinch = tracker.onPinch((e) => (e.type === "press" ? down(e.lane) : up(e.lane)));
+      const offPinch = tracker.onPinch((e) => (e.type === "press" ? down(e.lane, true) : up(e.lane)));
+      const board = canvas.current!;
+      const touchDown = (e: PointerEvent) => {
+        const lane = highway.laneAt(e.clientX - board.getBoundingClientRect().left);
+        if (lane === null) return;
+        e.preventDefault();
+        // on a phone or tablet touch is a normal way to play; elsewhere it is a helper like the keyboard
+        if (!isTouch()) assisted = true;
+        fingers.set(e.pointerId, lane);
+        down(lane);
+      };
+      const touchUp = (e: PointerEvent) => {
+        const lane = fingers.get(e.pointerId);
+        if (lane === undefined) return;
+        fingers.delete(e.pointerId);
+        if (![...fingers.values()].includes(lane)) up(lane);
+      };
+      board.addEventListener("pointerdown", touchDown);
+      board.addEventListener("pointerup", touchUp);
+      board.addEventListener("pointercancel", touchUp);
       const keyLane = (code: string) => Math.max(KEYS.indexOf(code), DIGITS.indexOf(code));
       const keydown = (e: KeyboardEvent) => {
         // the `~ key restarts, whether playing or paused
@@ -120,6 +145,9 @@ export default function Game(p: {
       off = () => {
         offPinch();
         offTracker();
+        board.removeEventListener("pointerdown", touchDown);
+        board.removeEventListener("pointerup", touchUp);
+        board.removeEventListener("pointercancel", touchUp);
         removeEventListener("keydown", keydown);
         removeEventListener("keyup", keyup);
         document.removeEventListener("visibilitychange", hidden);
@@ -178,9 +206,9 @@ export default function Game(p: {
         highway.draw(g, w, h, {
           run, t: time - (s.visualOffset / 1000) * rate, duration: length,
           travel: (1.9 / (s.speed * DIFFICULTIES[p.difficulty].scroll)) * rate,
-          level: audio.level(), pressed: [0, 1, 2, 3].map((i) => i === finger || keys.has(i)),
+          level: audio.level(), pressed: [0, 1, 2, 3].map((i) => i === finger || keys.has(i) || [...fingers.values()].includes(i)),
           labels: [0, 1, 2, 3].map((i) => FINGERS[tracker.toLane(i)]), keys: ["D", "F", "J", "K"],
-          accent: theme.a, accent2: theme.b, flat: s.view === "flat", low: s.quality === "low", reduced: s.reducedMotion,
+          accent: theme.a, accent2: theme.b, flat: s.view === "flat", touch, camera: tracker.state === "ready", low: s.quality === "low", reduced: s.reducedMotion,
           fps: s.fps ? Math.round(fps) : null,
         }, dt);
       };
@@ -204,10 +232,10 @@ export default function Game(p: {
   return (
     <section className="game">
       <canvas ref={canvas} aria-label={`Memainkan ${p.song.title}`} />
-      {phase === "playing" && <button className="btn pause" onClick={() => controls.current.pause()}>Pause (Esc)</button>}
+      {phase === "playing" && <button className="btn pause" onClick={() => controls.current.pause()}>{touch ? "Pause" : "Pause (Esc)"}</button>}
       {count !== null && <div key={count} className="count" role="status">{count || "GO!"}</div>}
       {phase === "playing" && t.state === "ready" && !t.hand && <div className="banner" role="status">Tangan hilang: tunjukkan lagi ke kamera</div>}
-      {phase === "playing" && t.state !== "ready" && <div className="banner" role="status">Kamera tidak aktif: pakai tombol D F J K (skor tidak disimpan)</div>}
+      {phase === "playing" && !touch && t.state !== "ready" && <div className="banner" role="status">Kamera tidak aktif: pakai tombol D F J K (skor tidak disimpan)</div>}
       {phase === "loading" && <div className="overlay" role="status"><h2 className="pulse">Menyiapkan lagu…</h2></div>}
       {phase === "failed" && <div className="overlay" role="status"><h2>STAGE FAILED</h2></div>}
       {phase === "error" && (

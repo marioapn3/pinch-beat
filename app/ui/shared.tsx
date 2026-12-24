@@ -8,6 +8,9 @@ export const useTracker = () => {
   return tracker;
 };
 
+/** Phone or tablet: the main pointer is a finger. A laptop with a touchscreen stays "fine". */
+export const isTouch = () => matchMedia("(pointer: coarse)").matches;
+
 export function Screen({ title, onBack, children }: { title: string; onBack: () => void; children: ReactNode }) {
   return (
     <section className="screen">

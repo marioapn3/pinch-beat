@@ -1,0 +1,445 @@
+{
+  "decodedAudio": {
+    "passed": 27,
+    "failed": [],
+    "songs": [
+      {
+        "id": "a7x-afterlife",
+        "duration": 354.427,
+        "events": 1621
+      },
+      {
+        "id": "a7x-almost-easy",
+        "duration": 237.466,
+        "events": 1113
+      },
+      {
+        "id": "a7x-bat-country",
+        "duration": 315.213,
+        "events": 1322
+      },
+      {
+        "id": "a7x-beast-and-the-harlot",
+        "duration": 361.948,
+        "events": 1728
+      },
+      {
+        "id": "a7x-buried-alive",
+        "duration": 406.783,
+        "events": 1667
+      },
+      {
+        "id": "a7x-hail-to-the-king",
+        "duration": 308.909,
+        "events": 972
+      },
+      {
+        "id": "a7x-nightmare",
+        "duration": 373.064,
+        "events": 1444
+      },
+      {
+        "id": "a7x-seize-the-day",
+        "duration": 334.733,
+        "events": 1201
+      },
+      {
+        "id": "a7x-so-far-away",
+        "duration": 333.25,
+        "events": 543
+      },
+      {
+        "id": "indonesia-beraksi",
+        "duration": 208.771,
+        "events": 615
+      },
+      {
+        "id": "indonesia-melompat-lebih-tinggi",
+        "duration": 198.31,
+        "events": 926
+      },
+      {
+        "id": "indonesia-mungkin-nanti",
+        "duration": 328.221,
+        "events": 990
+      },
+      {
+        "id": "osu-blue-zenith",
+        "duration": 260.075,
+        "events": 1970
+      },
+      {
+        "id": "osu-cant-defeat-airman",
+        "duration": 232.542,
+        "events": 1649
+      },
+      {
+        "id": "osu-crossing-field",
+        "duration": 253.853,
+        "events": 1024
+      },
+      {
+        "id": "osu-disappearance-of-hatsune-miku",
+        "duration": 150.831,
+        "events": 547
+      },
+      {
+        "id": "osu-everything-will-freeze",
+        "duration": 198.557,
+        "events": 1425
+      },
+      {
+        "id": "osu-exit-this-earths-atomosphere",
+        "duration": 332.017,
+        "events": 2246
+      },
+      {
+        "id": "osu-freedom-dive",
+        "duration": 273.572,
+        "events": 3258
+      },
+      {
+        "id": "osu-future-candy",
+        "duration": 214.34,
+        "events": 1402
+      },
+      {
+        "id": "osu-galaxy-collapse",
+        "duration": 405.603,
+        "events": 3398
+      },
+      {
+        "id": "osu-genryuu-kaiko",
+        "duration": 307.354,
+        "events": 1040
+      },
+      {
+        "id": "osu-kyouran-hey-kids",
+        "duration": 250.18,
+        "events": 1487
+      },
+      {
+        "id": "osu-no-title",
+        "duration": 246.413,
+        "events": 1073
+      },
+      {
+        "id": "osu-the-big-black",
+        "duration": 144.216,
+        "events": 744
+      },
+      {
+        "id": "osu-through-the-fire-and-flames",
+        "duration": 441.237,
+        "events": 3953
+      },
+      {
+        "id": "osu-yomi-yori",
+        "duration": 498.974,
+        "events": 3142
+      }
+    ]
+  },
+  "library": [
+    {
+      "title": "Neon Drift",
+      "Genre": "Synthwave",
+      "BPM": "96",
+      "Durasi": "1:12",
+      "Not": "31",
+      "Beatmap": "Komposisi asli",
+      "Best": "\u2013",
+      "Rank": "\u2013"
+    },
+    {
+      "title": "Glass Circuit",
+      "Genre": "Electro",
+      "BPM": "122",
+      "Durasi": "1:12",
+      "Not": "44",
+      "Beatmap": "Komposisi asli",
+      "Best": "\u2013",
+      "Rank": "\u2013"
+    },
+    {
+      "title": "Pixel Overdrive",
+      "Genre": "Chiptune",
+      "BPM": "144",
+      "Durasi": "1:15",
+      "Not": "32",
+      "Beatmap": "Komposisi asli",
+      "Best": "\u2013",
+      "Rank": "\u2013"
+    },
+    {
+      "title": "Seize the Day",
+      "Genre": "Lokal",
+      "BPM": "~130",
+      "Durasi": "5:35",
+      "Not": "199",
+      "Beatmap": "Chart lagu",
+      "Best": "\u2013",
+      "Rank": "\u2013"
+    },
+    {
+      "title": "Freedom Dive",
+      "Genre": "osu! Collection",
+      "BPM": "~216.6002425922717",
+      "Durasi": "4:34",
+      "Not": "180",
+      "Beatmap": "Chart lagu",
+      "Best": "\u2013",
+      "Rank": "\u2013"
+    },
+    {
+      "title": "Through The Fire and Flames",
+      "Genre": "osu! Collection",
+      "BPM": "~212.37",
+      "Durasi": "7:21",
+      "Not": "289",
+      "Beatmap": "Chart lagu",
+      "Best": "\u2013",
+      "Rank": "\u2013"
+    },
+    {
+      "title": "Kyouran Hey Kids!!",
+      "Genre": "osu! Collection",
+      "BPM": "~120",
+      "Durasi": "4:10",
+      "Not": "173",
+      "Beatmap": "Chart lagu",
+      "Best": "\u2013",
+      "Rank": "\u2013"
+    },
+    {
+      "title": "Crossing Field",
+      "Genre": "osu! Collection",
+      "BPM": "~186.000372000744",
+      "Durasi": "4:14",
+      "Not": "162",
+      "Beatmap": "Chart lagu",
+      "Best": "\u2013",
+      "Rank": "\u2013"
+    },
+    {
+      "title": "Future Candy",
+      "Genre": "osu! Collection",
+      "BPM": "~180",
+      "Durasi": "3:34",
+      "Not": "139",
+      "Beatmap": "Chart lagu",
+      "Best": "\u2013",
+      "Rank": "\u2013"
+    },
+    {
+      "title": "Exit This Earth's Atomosphere",
+      "Genre": "osu! Collection",
+      "BPM": "~170.0000000000001",
+      "Durasi": "5:32",
+      "Not": "229",
+      "Beatmap": "Chart lagu",
+      "Best": "\u2013",
+      "Rank": "\u2013"
+    },
+    {
+      "title": "Everything Will Freeze",
+      "Genre": "osu! Collection",
+      "BPM": "~240",
+      "Durasi": "3:19",
+      "Not": "129",
+      "Beatmap": "Chart lagu",
+      "Best": "\u2013",
+      "Rank": "\u2013"
+    },
+    {
+      "title": "Yomi yori Kikoyu, Koukoku no Tou to Honoo no Shoujo.",
+      "Genre": "osu! Collection",
+      "BPM": "~212",
+      "Durasi": "8:19",
+      "Not": "314",
+      "Beatmap": "Chart lagu",
+      "Best": "\u2013",
+      "Rank": "\u2013"
+    },
+    {
+      "title": "Genryuu Kaiko",
+      "Genre": "osu! Collection",
+      "BPM": "~172.99999999999994",
+      "Durasi": "5:07",
+      "Not": "207",
+      "Beatmap": "Chart lagu",
+      "Best": "\u2013",
+      "Rank": "\u2013"
+    },
+    {
+      "title": "Hatsune Miku no Shoushitsu",
+      "Genre": "osu! Collection",
+      "BPM": "~240",
+      "Durasi": "2:31",
+      "Not": "83",
+      "Beatmap": "Chart lagu",
+      "Best": "\u2013",
+      "Rank": "\u2013"
+    },
+    {
+      "title": "The Big Black",
+      "Genre": "osu! Collection",
+      "BPM": "~360.30000000000047",
+      "Durasi": "2:24",
+      "Not": "93",
+      "Beatmap": "Chart lagu",
+      "Best": "\u2013",
+      "Rank": "\u2013"
+    },
+    {
+      "title": "Blue Zenith",
+      "Genre": "osu! Collection",
+      "BPM": "~200",
+      "Durasi": "4:20",
+      "Not": "173",
+      "Beatmap": "Chart lagu",
+      "Best": "\u2013",
+      "Rank": "\u2013"
+    },
+    {
+      "title": "Airman ga Taosenai",
+      "Genre": "osu! Collection",
+      "BPM": "~200",
+      "Durasi": "3:53",
+      "Not": "153",
+      "Beatmap": "Chart lagu",
+      "Best": "\u2013",
+      "Rank": "\u2013"
+    },
+    {
+      "title": "Galaxy Collapse",
+      "Genre": "osu! Collection",
+      "BPM": "~270.0000000000003",
+      "Durasi": "6:46",
+      "Not": "276",
+      "Beatmap": "Chart lagu",
+      "Best": "\u2013",
+      "Rank": "\u2013"
+    },
+    {
+      "title": "No title",
+      "Genre": "osu! Collection",
+      "BPM": "~200",
+      "Durasi": "4:06",
+      "Not": "150",
+      "Beatmap": "Chart lagu",
+      "Best": "\u2013",
+      "Rank": "\u2013"
+    },
+    {
+      "title": "Nightmare",
+      "Genre": "Metal",
+      "BPM": "~93.503",
+      "Durasi": "6:13",
+      "Not": "252",
+      "Beatmap": "Chart lagu",
+      "Best": "\u2013",
+      "Rank": "\u2013"
+    },
+    {
+      "title": "Afterlife",
+      "Genre": "Metal",
+      "BPM": "~108.648",
+      "Durasi": "5:54",
+      "Not": "235",
+      "Beatmap": "Chart lagu",
+      "Best": "\u2013",
+      "Rank": "\u2013"
+    },
+    {
+      "title": "Hail to the King",
+      "Genre": "Metal",
+      "BPM": "~118",
+      "Durasi": "5:09",
+      "Not": "195",
+      "Beatmap": "Chart lagu",
+      "Best": "\u2013",
+      "Rank": "\u2013"
+    },
+    {
+      "title": "Bat Country",
+      "Genre": "Metal",
+      "BPM": "~119",
+      "Durasi": "5:15",
+      "Not": "199",
+      "Beatmap": "Chart lagu",
+      "Best": "\u2013",
+      "Rank": "\u2013"
+    },
+    {
+      "title": "Almost Easy",
+      "Genre": "Metal",
+      "BPM": "~174.927",
+      "Durasi": "3:57",
+      "Not": "163",
+      "Beatmap": "Chart lagu",
+      "Best": "\u2013",
+      "Rank": "\u2013"
+    },
+    {
+      "title": "So Far Away",
+      "Genre": "Metal",
+      "BPM": "~152",
+      "Durasi": "5:33",
+      "Not": "151",
+      "Beatmap": "Chart lagu",
+      "Best": "\u2013",
+      "Rank": "\u2013"
+    },
+    {
+      "title": "Buried Alive",
+      "Genre": "Metal",
+      "BPM": "~140",
+      "Durasi": "6:47",
+      "Not": "263",
+      "Beatmap": "Chart lagu",
+      "Best": "\u2013",
+      "Rank": "\u2013"
+    },
+    {
+      "title": "Beast and the Harlot",
+      "Genre": "Metal",
+      "BPM": "~157.068",
+      "Durasi": "6:02",
+      "Not": "222",
+      "Beatmap": "Chart lagu",
+      "Best": "\u2013",
+      "Rank": "\u2013"
+    },
+    {
+      "title": "Melompat Lebih Tinggi",
+      "Genre": "Rock Indonesia",
+      "BPM": "~118.203",
+      "Durasi": "3:18",
+      "Not": "126",
+      "Beatmap": "Chart lagu",
+      "Best": "\u2013",
+      "Rank": "\u2013"
+    },
+    {
+      "title": "Mungkin Nanti (Alexandria Soundtrack)",
+      "Genre": "Rock Indonesia",
+      "BPM": "~113.00009605008164",
+      "Durasi": "5:28",
+      "Not": "223",
+      "Beatmap": "Chart lagu",
+      "Best": "\u2013",
+      "Rank": "\u2013"
+    },
+    {
+      "title": "Beraksi",
+      "Genre": "Rock Indonesia",
+      "BPM": "~105.99995053335641",
+      "Durasi": "3:29",
+      "Not": "141",
+      "Beatmap": "Chart lagu",
+      "Best": "\u2013",
+      "Rank": "\u2013"
+    }
+  ]
+}
